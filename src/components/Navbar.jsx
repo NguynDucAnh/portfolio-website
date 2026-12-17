@@ -15,9 +15,12 @@ import Toolbar from '@mui/material/Toolbar';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
-import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { LayoutGroup, motion as Motion } from 'framer-motion';
+import { ArrowUpRight, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { useAppSettings } from '../context/AppSettingsContext';
+import { usePortfolioInteraction } from '../context/PortfolioInteractionContext';
 import { HERO_CONTENT, PROFILE, UI_LABELS } from '../data/portfolioData';
+import { Magnetic } from './fx';
 
 const NAV_ITEMS = [
   { id: 'about', labelKey: 'about' },
@@ -27,16 +30,40 @@ const NAV_ITEMS = [
   { id: 'contact', labelKey: 'contact' },
 ];
 
+const LANG_OPTIONS = [
+  { code: 'en', label: 'EN' },
+  { code: 'vi', label: 'VI' },
+];
+
+const SPRING_PILL = {
+  type: 'spring',
+  stiffness: 440,
+  damping: 34,
+};
+
+function detectApplePlatform() {
+  if (typeof navigator === 'undefined') return false;
+  const platform = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || '';
+  return /mac|iphone|ipad|ipod/i.test(platform);
+}
+
 export default function Navbar({ onDownloadCv }) {
   const theme = useTheme();
-  const { mode, lang, toggleTheme, toggleLang, t } = useAppSettings();
+  const { mode, lang, toggleTheme, setLang, t } = useAppSettings();
+  const { openCommandPalette } = usePortfolioInteraction();
+
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const [scrolled, setScrolled] = useState(false);
+  const [isMac, setIsMac] = useState(false);
+
+  useEffect(() => {
+    setIsMac(detectApplePlatform());
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 20);
 
       const scrollPos = window.scrollY + 160;
       let current = '';
@@ -55,6 +82,15 @@ export default function Navbar({ onDownloadCv }) {
   }, []);
 
   const isDark = mode === 'dark';
+  const accentColor = isDark ? theme.palette.primary.light : theme.palette.primary.main;
+  const subtleSurface = isDark ? '#171E2C' : '#EEF2F8';
+  const borderStrong = isDark ? 'rgba(216, 226, 245, 0.17)' : 'rgba(15, 23, 42, 0.16)';
+
+  const shortcutLabel = isMac ? '⌘K' : 'Ctrl K';
+  const commandTooltip =
+    lang === 'en'
+      ? `Command Palette (${shortcutLabel})`
+      : `Bảng lệnh & tìm kiếm nhanh (${shortcutLabel})`;
 
   return (
     <>
@@ -62,129 +98,273 @@ export default function Navbar({ onDownloadCv }) {
         position="sticky"
         elevation={0}
         sx={{
-          backdropFilter: scrolled ? 'blur(16px) saturate(160%)' : 'none',
+          top: 0,
+          backgroundImage: 'none',
           backgroundColor: scrolled
-            ? alpha(theme.palette.background.default, isDark ? 0.78 : 0.84)
+            ? isDark
+              ? 'rgba(11, 14, 20, 0.84)'
+              : 'rgba(247, 248, 251, 0.86)'
             : 'transparent',
+          backdropFilter: scrolled ? 'blur(14px)' : 'none',
+          WebkitBackdropFilter: scrolled ? 'blur(14px)' : 'none',
           borderBottom: `1px solid ${scrolled ? theme.palette.divider : 'transparent'}`,
-          transition: 'background-color 240ms ease, border-color 240ms ease, backdrop-filter 240ms ease',
+          transition:
+            'background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease',
+          '@media (prefers-reduced-motion: reduce)': {
+            transition: 'none',
+          },
         }}
       >
         <Container maxWidth="lg">
-          <Toolbar disableGutters sx={{ minHeight: { xs: 62, md: 68 }, justifyContent: 'space-between' }}>
-            {/* Minimal Editorial Wordmark */}
+          <Toolbar
+            disableGutters
+            sx={{
+              minHeight: 68,
+              height: 68,
+              justifyContent: 'space-between',
+              gap: 2,
+            }}
+          >
+            {/* Editorial Wordmark */}
             <Box
               component="a"
               href="#top"
               sx={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 1,
                 textDecoration: 'none',
                 color: 'text.primary',
                 py: 0.5,
+                flexShrink: 0,
+                borderRadius: 1,
                 '&:focus-visible': {
-                  outline: `2px solid ${theme.palette.primary.light}`,
+                  outline: `2px solid ${accentColor}`,
                   outlineOffset: 4,
-                  borderRadius: 1,
                 },
               }}
             >
               <Typography
-                variant="subtitle1"
+                component="span"
                 sx={{
-                  fontFamily: '"Space Grotesk", sans-serif',
+                  fontFamily:
+                    '"Bricolage Grotesque", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif',
                   fontWeight: 700,
-                  letterSpacing: '-0.03em',
+                  letterSpacing: '-0.028em',
                   fontSize: '1.08rem',
+                  lineHeight: 1.2,
+                  color: 'text.primary',
                 }}
               >
                 {t(PROFILE.fullName)}
-                <Box component="span" sx={{ color: 'primary.main' }}>
+                <Box component="span" sx={{ color: accentColor }}>
                   .
                 </Box>
               </Typography>
             </Box>
 
-            {/* Centered Quiet Navigation Links */}
-            <Stack
-              component="nav"
-              aria-label="Primary navigation"
-              direction="row"
-              spacing={0.5}
-              sx={{ display: { xs: 'none', md: 'flex' } }}
-            >
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <Box
-                    key={item.id}
-                    component="a"
-                    href={`#${item.id}`}
-                    sx={{
-                      position: 'relative',
-                      px: 1.75,
-                      py: 1,
-                      fontSize: '0.88rem',
-                      fontWeight: isActive ? 600 : 500,
-                      textDecoration: 'none',
-                      color: isActive ? 'text.primary' : 'text.secondary',
-                      transition: 'color 180ms ease',
-                      '&:hover': {
-                        color: 'text.primary',
-                      },
-                      '&::after': {
-                        content: '""',
-                        position: 'absolute',
-                        left: 14,
-                        right: 14,
-                        bottom: 4,
-                        height: 1.5,
-                        borderRadius: 1,
-                        backgroundColor: 'primary.main',
-                        transform: isActive ? 'scaleX(1)' : 'scaleX(0)',
-                        transformOrigin: 'center',
-                        transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
-                      },
-                      '&:focus-visible': {
-                        outline: `2px solid ${theme.palette.primary.light}`,
-                        outlineOffset: 2,
-                        borderRadius: 2,
-                      },
-                    }}
-                  >
-                    {t(UI_LABELS.nav[item.labelKey])}
-                  </Box>
-                );
-              })}
-            </Stack>
+            {/* Desktop Navigation with Framer Motion layoutId Spring Indicator */}
+            <LayoutGroup id="navbar-sections">
+              <Box
+                component="nav"
+                aria-label="Primary navigation"
+                sx={{
+                  position: 'relative',
+                  display: { xs: 'none', md: 'flex' },
+                  alignItems: 'center',
+                  height: '100%',
+                  gap: 0.5,
+                }}
+              >
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <Box
+                      key={item.id}
+                      component="a"
+                      href={`#${item.id}`}
+                      aria-current={isActive ? 'location' : undefined}
+                      sx={{
+                        position: 'relative',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        height: '100%',
+                        px: 1.5,
+                        fontSize: '0.88rem',
+                        fontWeight: isActive ? 600 : 500,
+                        textDecoration: 'none',
+                        whiteSpace: 'nowrap',
+                        color: isActive ? 'text.primary' : 'text.secondary',
+                        transition: 'color 180ms ease',
+                        '&:hover': {
+                          color: 'text.primary',
+                        },
+                        '&:focus-visible': {
+                          outline: `2px solid ${accentColor}`,
+                          outlineOffset: -4,
+                          borderRadius: 1,
+                        },
+                      }}
+                    >
+                      {t(UI_LABELS.nav[item.labelKey])}
+                      {isActive ? (
+                        <Motion.span
+                          layoutId="navbar-active-indicator"
+                          aria-hidden="true"
+                          transition={SPRING_PILL}
+                          style={{
+                            position: 'absolute',
+                            bottom: 0,
+                            left: 12,
+                            right: 12,
+                            height: 2,
+                            borderRadius: '2px 2px 0 0',
+                            backgroundColor: accentColor,
+                            pointerEvents: 'none',
+                          }}
+                        />
+                      ) : null}
+                    </Box>
+                  );
+                })}
+              </Box>
+            </LayoutGroup>
 
-            {/* Right Minimal Controls */}
-            <Stack direction="row" alignItems="center" spacing={0.75}>
-              {/* Language Switcher Pill */}
-              <Tooltip title={t(UI_LABELS.langToggle.label)}>
-                <Button
-                  size="small"
-                  variant="text"
-                  onClick={toggleLang}
-                  aria-label={t(UI_LABELS.langToggle.label)}
+            {/* Right Controls: ⌘K Trigger, EN / VI Sliding Pill, Theme Switch, Quiet CV CTA */}
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexShrink: 0 }}>
+              {/* Sleek Compact Command Palette Trigger */}
+              <Tooltip title={commandTooltip}>
+                <Box
+                  component="button"
+                  type="button"
+                  onClick={openCommandPalette}
+                  aria-label={commandTooltip}
                   sx={{
-                    minHeight: 34,
-                    minWidth: 42,
-                    px: 1.25,
-                    fontFamily: '"JetBrains Mono", monospace',
-                    fontSize: '0.76rem',
-                    fontWeight: 600,
-                    color: 'text.secondary',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 0.85,
+                    height: 36,
+                    minWidth: { xs: 36, sm: 'auto' },
+                    px: { xs: 0, sm: 1.2 },
+                    borderRadius: '10px',
                     border: `1px solid ${theme.palette.divider}`,
-                    '&:hover': { color: 'text.primary', borderColor: alpha(theme.palette.primary.main, 0.5) },
+                    backgroundColor: subtleSurface,
+                    color: 'text.secondary',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                    transition:
+                      'border-color 180ms ease, color 180ms ease, background-color 180ms ease',
+                    '&:hover': {
+                      color: 'text.primary',
+                      borderColor: borderStrong,
+                      backgroundColor: isDark
+                        ? alpha(theme.palette.primary.main, 0.1)
+                        : alpha(theme.palette.primary.main, 0.06),
+                    },
+                    '&:focus-visible': {
+                      outline: `2px solid ${accentColor}`,
+                      outlineOffset: 2,
+                    },
                   }}
                 >
-                  {lang.toUpperCase()}
-                </Button>
+                  <Search size={14} aria-hidden="true" />
+                  <Box
+                    component="kbd"
+                    sx={{
+                      display: { xs: 'none', sm: 'inline-flex' },
+                      alignItems: 'center',
+                      fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+                      fontSize: '0.7rem',
+                      fontWeight: 500,
+                      letterSpacing: '0.02em',
+                      color: 'inherit',
+                    }}
+                  >
+                    {shortcutLabel}
+                  </Box>
+                </Box>
               </Tooltip>
 
-              {/* Theme Switcher */}
+              {/* EN / VI Segmented Control with layoutId Sliding Pill */}
+              <LayoutGroup id="navbar-lang">
+                <Box
+                  role="group"
+                  aria-label={t(UI_LABELS.langToggle.label)}
+                  sx={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    p: '3px',
+                    borderRadius: '10px',
+                    border: `1px solid ${theme.palette.divider}`,
+                    backgroundColor: subtleSurface,
+                  }}
+                >
+                  {LANG_OPTIONS.map((option) => {
+                    const selected = lang === option.code;
+                    return (
+                      <Box
+                        key={option.code}
+                        component="button"
+                        type="button"
+                        onClick={() => setLang(option.code)}
+                        aria-pressed={selected}
+                        aria-label={
+                          option.code === 'en'
+                            ? 'Switch language to English'
+                            : 'Chuyển sang Tiếng Việt'
+                        }
+                        sx={{
+                          position: 'relative',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          minWidth: 32,
+                          height: 28,
+                          px: 0.9,
+                          border: 'none',
+                          borderRadius: '7px',
+                          cursor: 'pointer',
+                          fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, monospace',
+                          fontSize: '0.72rem',
+                          fontWeight: selected ? 600 : 500,
+                          letterSpacing: '0.03em',
+                          color: selected ? 'text.primary' : 'text.secondary',
+                          backgroundColor: 'transparent',
+                          transition: 'color 160ms ease',
+                          '&:hover': {
+                            color: 'text.primary',
+                          },
+                          '&:focus-visible': {
+                            outline: `2px solid ${accentColor}`,
+                            outlineOffset: 2,
+                          },
+                        }}
+                      >
+                        {selected ? (
+                          <Motion.span
+                            layoutId="navbar-lang-pill"
+                            aria-hidden="true"
+                            transition={SPRING_PILL}
+                            style={{
+                              position: 'absolute',
+                              inset: 0,
+                              borderRadius: 7,
+                              backgroundColor: theme.palette.background.paper,
+                              boxShadow: `inset 0 0 0 1px ${theme.palette.divider}`,
+                              pointerEvents: 'none',
+                            }}
+                          />
+                        ) : null}
+                        <Box component="span" sx={{ position: 'relative', zIndex: 1 }}>
+                          {option.label}
+                        </Box>
+                      </Box>
+                    );
+                  })}
+                </Box>
+              </LayoutGroup>
+
+              {/* Theme Toggle Icon Button */}
               <Tooltip
                 title={isDark ? t(UI_LABELS.themeToggle.toLight) : t(UI_LABELS.themeToggle.toDark)}
               >
@@ -194,34 +374,88 @@ export default function Navbar({ onDownloadCv }) {
                     isDark ? t(UI_LABELS.themeToggle.toLight) : t(UI_LABELS.themeToggle.toDark)
                   }
                   sx={{
+                    width: 36,
+                    height: 36,
                     minWidth: 36,
                     minHeight: 36,
                     color: 'text.secondary',
                     border: `1px solid ${theme.palette.divider}`,
-                    '&:hover': { color: 'text.primary', borderColor: alpha(theme.palette.primary.main, 0.5) },
+                    backgroundColor: 'transparent',
+                    '&:hover': {
+                      color: 'text.primary',
+                      borderColor: borderStrong,
+                      backgroundColor: subtleSurface,
+                    },
                   }}
                 >
-                  {isDark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+                  <Box
+                    component="span"
+                    sx={{
+                      position: 'relative',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: 16,
+                      height: 16,
+                    }}
+                  >
+                    <Box
+                      component="span"
+                      sx={{
+                        position: 'absolute',
+                        display: 'inline-flex',
+                        transition:
+                          'transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease',
+                        transform: isDark ? 'rotate(0deg) scale(1)' : 'rotate(-75deg) scale(0.5)',
+                        opacity: isDark ? 1 : 0,
+                        '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+                      }}
+                    >
+                      <Sun size={16} aria-hidden="true" />
+                    </Box>
+                    <Box
+                      component="span"
+                      sx={{
+                        position: 'absolute',
+                        display: 'inline-flex',
+                        transition:
+                          'transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease',
+                        transform: isDark ? 'rotate(75deg) scale(0.5)' : 'rotate(0deg) scale(1)',
+                        opacity: isDark ? 0 : 1,
+                        '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+                      }}
+                    >
+                      <Moon size={16} aria-hidden="true" />
+                    </Box>
+                  </Box>
                 </IconButton>
               </Tooltip>
 
-              {/* Subtle Editorial Resume Pill */}
-              <Button
-                variant="outlined"
-                size="small"
-                onClick={onDownloadCv}
-                className="editorial-trigger"
-                endIcon={<ArrowUpRight size={15} className="editorial-arrow" aria-hidden="true" />}
-                sx={{
-                  display: { xs: 'none', lg: 'inline-flex' },
-                  minHeight: 36,
-                  px: 2,
-                  ml: 0.5,
-                  fontSize: '0.84rem',
-                }}
-              >
-                CV
-              </Button>
+              {/* Quiet Editorial CV CTA */}
+              <Box sx={{ display: { xs: 'none', lg: 'inline-flex' } }}>
+                <Magnetic strength={0.14}>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    onClick={onDownloadCv}
+                    className="editorial-trigger"
+                    endIcon={<ArrowUpRight size={14} className="editorial-arrow" aria-hidden="true" />}
+                    sx={{
+                      minHeight: 36,
+                      px: 1.75,
+                      fontSize: '0.84rem',
+                      color: 'text.primary',
+                      borderColor: theme.palette.divider,
+                      '&:hover': {
+                        borderColor: borderStrong,
+                        backgroundColor: subtleSurface,
+                      },
+                    }}
+                  >
+                    CV
+                  </Button>
+                </Magnetic>
+              </Box>
 
               {/* Mobile Menu Trigger */}
               <IconButton
@@ -231,6 +465,8 @@ export default function Navbar({ onDownloadCv }) {
                   display: { xs: 'inline-flex', md: 'none' },
                   color: 'text.primary',
                   border: `1px solid ${theme.palette.divider}`,
+                  width: 38,
+                  height: 38,
                   minWidth: 38,
                   minHeight: 38,
                 }}
@@ -247,20 +483,32 @@ export default function Navbar({ onDownloadCv }) {
         anchor="right"
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
-        PaperProps={{
-          sx: {
-            width: 280,
-            backgroundImage: 'none',
-            backgroundColor: 'background.default',
-            borderLeft: `1px solid ${theme.palette.divider}`,
-            p: 2.5,
+        slotProps={{
+          paper: {
+            sx: {
+              width: 280,
+              backgroundImage: 'none',
+              backgroundColor: theme.palette.background.paper,
+              borderLeft: `1px solid ${theme.palette.divider}`,
+              p: 2.5,
+            },
           },
         }}
       >
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
-          <Typography variant="subtitle1" fontWeight={700}>
+        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
+          <Typography
+            component="span"
+            sx={{
+              fontFamily:
+                '"Bricolage Grotesque", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif',
+              fontWeight: 700,
+              fontSize: '1.05rem',
+              letterSpacing: '-0.025em',
+              color: 'text.primary',
+            }}
+          >
             {t(PROFILE.fullName)}
-            <Box component="span" sx={{ color: 'primary.main' }}>
+            <Box component="span" sx={{ color: accentColor }}>
               .
             </Box>
           </Typography>
@@ -269,28 +517,77 @@ export default function Navbar({ onDownloadCv }) {
           </IconButton>
         </Stack>
 
+        <Button
+          fullWidth
+          variant="outlined"
+          size="small"
+          startIcon={<Search size={15} aria-hidden="true" />}
+          onClick={() => {
+            setDrawerOpen(false);
+            openCommandPalette();
+          }}
+          sx={{
+            justifyContent: 'space-between',
+            mb: 2,
+            px: 1.5,
+            color: 'text.secondary',
+            borderColor: theme.palette.divider,
+            backgroundColor: subtleSurface,
+          }}
+        >
+          <Box component="span" sx={{ flex: 1, textAlign: 'left', fontSize: '0.84rem' }}>
+            {lang === 'en' ? 'Quick Search...' : 'Tìm kiếm nhanh...'}
+          </Box>
+          <Box
+            component="kbd"
+            sx={{
+              fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+              fontSize: '0.68rem',
+              color: 'text.secondary',
+            }}
+          >
+            {shortcutLabel}
+          </Box>
+        </Button>
+
         <Divider sx={{ mb: 2 }} />
 
         <List disablePadding>
-          {NAV_ITEMS.map((item) => (
-            <ListItem key={item.id} disablePadding sx={{ mb: 0.5 }}>
-              <ListItemButton
-                component="a"
-                href={`#${item.id}`}
-                onClick={() => setDrawerOpen(false)}
-                selected={activeSection === item.id}
-                sx={{ borderRadius: 2 }}
-              >
-                <ListItemText
-                  primary={t(UI_LABELS.nav[item.labelKey])}
-                  primaryTypographyProps={{
-                    fontWeight: activeSection === item.id ? 600 : 500,
-                    color: activeSection === item.id ? 'primary.light' : 'text.primary',
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <ListItem key={item.id} disablePadding sx={{ mb: 0.5 }}>
+                <ListItemButton
+                  component="a"
+                  href={`#${item.id}`}
+                  onClick={() => setDrawerOpen(false)}
+                  selected={isActive}
+                  sx={{
+                    borderRadius: '10px',
+                    px: 1.75,
+                    '&.Mui-selected': {
+                      backgroundColor: alpha(theme.palette.primary.main, isDark ? 0.14 : 0.08),
+                    },
+                    '&.Mui-selected:hover': {
+                      backgroundColor: alpha(theme.palette.primary.main, isDark ? 0.18 : 0.12),
+                    },
                   }}
-                />
-              </ListItemButton>
-            </ListItem>
-          ))}
+                >
+                  <ListItemText
+                    primary={t(UI_LABELS.nav[item.labelKey])}
+                    slotProps={{
+                      primary: {
+                        sx: {
+                          fontWeight: isActive ? 600 : 500,
+                          color: isActive ? accentColor : 'text.primary',
+                        },
+                      },
+                    }}
+                  />
+                </ListItemButton>
+              </ListItem>
+            );
+          })}
         </List>
 
         <Divider sx={{ my: 2.5 }} />

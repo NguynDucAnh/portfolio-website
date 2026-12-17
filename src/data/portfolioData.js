@@ -2,8 +2,9 @@
  * ============================================================================
  * PORTFOLIO CONFIGURATION & DATA (BILINGUAL: EN / VI)
  * ============================================================================
- * Update this single file to customize all text, projects, skills, experience,
- * social links, CV download link, and 3D model configuration.
+ * Verified directly against https://github.com/NguynDucAnh and authored
+ * organization repositories (Harmonia-FA26SE066-GFA143/Harmonia-Web,
+ * memora-alpha/skillhub, trieu-teach/SWPBl3).
  */
 
 export const SITE_CONFIG = {
@@ -11,24 +12,24 @@ export const SITE_CONFIG = {
   defaultLang: 'en', // 'en' | 'vi'
   defaultTheme: 'dark', // 'dark' | 'light'
   /**
-   * Place your CV PDF inside `public/cv/` (e.g. `public/cv/NguyenDucAnh-Frontend-CV.pdf`)
-   * and update `cvUrl` below, or point to an external Google Drive / Notion link.
+   * Place your CV PDF inside `public/cv/` (e.g. `public/cv/Nguyen-Duc-Anh-Frontend-CV.pdf`)
+   * and set `hasCvFile: true`, or point `cvUrl` to an external link.
    */
   cvUrl: '/cv/Nguyen-Duc-Anh-Frontend-CV.pdf',
-  hasCvFile: false, // Set to true once you place your PDF in public/cv/
+  hasCvFile: false,
   /**
    * Optional Formspree endpoint (e.g. 'https://formspree.io/f/xxxxxxx').
    * Leave empty to seamlessly compose via the visitor's default email client (mailto:).
    */
   formspreeEndpoint: '',
   model3d: {
-    path: '/models/classic_laptop.glb',
-    name: 'Classic Laptop',
-    author: 'Arrangemonk',
-    source: 'Poly Haven',
-    sourceUrl: 'https://polyhaven.com/a/classic_laptop',
-    license: 'CC0 1.0',
-    sizeLabel: '347 KB (meshopt + WebP)',
+    path: '',
+    name: 'Interactive Studio Display & Harmonic Array',
+    author: 'Nguyen Duc Anh',
+    source: 'Procedural React Three Fiber',
+    sourceUrl: '',
+    license: 'Custom R3F',
+    sizeLabel: '0 KB external GLB (procedural PBR)',
   },
 };
 
@@ -39,17 +40,17 @@ export const PROFILE = {
     vi: 'Nguyễn Đức Anh',
   },
   role: {
-    en: 'Frontend Developer',
-    vi: 'Lập trình viên Frontend',
+    en: 'Frontend & Full-Stack Web Developer',
+    vi: 'Lập trình viên Frontend & Full-Stack Web',
   },
   location: {
-    en: 'Hanoi, Vietnam',
-    vi: 'Hà Nội, Việt Nam',
+    en: 'Ho Chi Minh City, Vietnam',
+    vi: 'TP. Hồ Chí Minh, Việt Nam',
   },
   email: 'nguyenducanh20040115@gmail.com',
   availability: {
-    en: 'Open to Frontend Developer Opportunities',
-    vi: 'Sẵn sàng cho cơ hội Frontend Developer',
+    en: 'Open to Frontend Developer Roles',
+    vi: 'Sẵn sàng cho vị trí Frontend Developer',
   },
   socials: [
     {
@@ -57,13 +58,6 @@ export const PROFILE = {
       label: 'GitHub',
       handle: '@NguynDucAnh',
       url: 'https://github.com/NguynDucAnh',
-    },
-    {
-      id: 'linkedin',
-      label: 'LinkedIn',
-      handle: 'linkedin.com/in/your-handle',
-      url: 'https://www.linkedin.com/', // TODO: Replace with your LinkedIn profile URL
-      placeholder: true,
     },
     {
       id: 'email',
@@ -80,41 +74,41 @@ export const HERO_CONTENT = {
     vi: 'Xin chào, tôi là',
   },
   headline: {
-    en: 'Crafting crisp, interactive & high-performance web interfaces.',
-    vi: 'Xây dựng giao diện web sắc nét, tương tác mượt mà và hiệu năng cao.',
+    en: 'Engineering resilient, type-safe React & Next.js web applications.',
+    vi: 'Xây dựng ứng dụng web React & Next.js bền vững, chặt chẽ và giàu tương tác.',
   },
   subheadline: {
-    en: 'Software Engineering student at FPT University & Frontend Developer focused on React, scalable UI architecture, responsive design systems, and engaging 3D web experiences.',
-    vi: 'Sinh viên ngành Kỹ thuật Phần mềm tại Đại học FPT & Frontend Developer tập trung vào React, kiến trúc UI mở rộng, thiết kế responsive và trải nghiệm web 3D tương tác.',
+    en: 'Software Engineering undergraduate at FPT University (HCMC) building production TypeScript interfaces — from real-time choir & sheet-music operations (Harmonia) to full-stack Next.js/NestJS monorepos (SkillHub).',
+    vi: 'Sinh viên Kỹ thuật Phần mềm tại Đại học FPT (TP. HCM) chuyên xây dựng giao diện TypeScript thực chiến — từ nền tảng điều phối ca đoàn thời gian thực (Harmonia) đến hệ thống monorepo Next.js/NestJS (SkillHub).',
   },
   ctaProjects: {
-    en: 'View Featured Projects',
-    vi: 'Xem dự án nổi bật',
+    en: 'Explore Selected Work',
+    vi: 'Xem dự án tiêu biểu',
   },
   ctaCv: {
     en: 'Download CV',
     vi: 'Tải CV',
   },
   ctaContact: {
-    en: 'Contact Me',
+    en: 'Get in Touch',
     vi: 'Liên hệ ngay',
   },
   cvComingSoonToast: {
-    en: 'CV PDF is being updated — feel free to contact me directly via email!',
-    vi: 'File CV PDF đang được cập nhật — bạn có thể liên hệ trực tiếp qua email nhé!',
+    en: 'CV PDF is being updated — feel free to reach out directly via email!',
+    vi: 'Bản CV PDF đang được cập nhật — bạn có thể liên hệ trực tiếp qua email nhé!',
   },
   metrics: [
     {
-      value: 'React 19',
-      label: { en: 'Core Ecosystem', vi: 'Hệ sinh thái chính' },
+      value: 'React · TS',
+      label: { en: 'React 19 & Next.js 16', vi: 'React 19 & Next.js 16' },
     },
     {
-      value: '3D Web',
-      label: { en: 'Three.js & R3F', vi: 'Three.js & R3F' },
+      value: '270+ PRs',
+      label: { en: 'Merged on GitHub', vi: 'PR đã gộp trên GitHub' },
     },
     {
-      value: 'A11y + Perf',
-      label: { en: 'Lighthouse Focused', vi: 'Tối ưu Lighthouse' },
+      value: 'Real-time UI',
+      label: { en: 'SignalR, Audio & 3D', vi: 'SignalR, Audio & 3D' },
     },
   ],
 };
@@ -126,42 +120,42 @@ export const ABOUT_CONTENT = {
     vi: 'Giới thiệu',
   },
   subtitle: {
-    en: 'Bridging visual craft with clean, maintainable frontend engineering.',
-    vi: 'Kết hợp tư duy thẩm mỹ giao diện với kỹ thuật lập trình frontend bài bản.',
+    en: 'Shipping complex, role-based web products with strict TypeScript discipline and visual craft.',
+    vi: 'Phát triển sản phẩm web đa vai trò phức tạp với kỷ luật TypeScript chặt chẽ và tư duy UI chỉn chu.',
   },
   paragraphs: {
     en: [
-      'I am Nguyen Duc Anh, a Software Engineering student at FPT University with a strong passion for building modern web applications. I care deeply about component ergonomics, pixel-accurate UI implementation, and smooth interaction design.',
-      'My technical foundation spans JavaScript (ES6+), React, HTML5/CSS3, and Material-UI on the frontend, complemented by backend fundamentals in Java Servlet and SQL Server — allowing me to collaborate effectively across the full web stack.',
+      'I am Nguyen Duc Anh, a Software Engineering student at FPT University (Ho Chi Minh City) focused on Frontend Engineering and Full-Stack TypeScript web applications. Across my capstone and team repositories, I have shipped 270+ pull requests spanning multi-role portals, real-time notifications, interactive sheet-music & audio tooling, and AI-assisted study workspaces.',
+      'My daily toolkit centers on React 19, strict TypeScript, Next.js 16, Material-UI, Ant Design 6, and TanStack Query — complemented by hands-on backend work with NestJS, Express, Prisma/PostgreSQL, and MongoDB so I can align frontend architecture tightly with real API contracts.',
     ],
     vi: [
-      'Tôi là Nguyễn Đức Anh, sinh viên chuyên ngành Kỹ thuật Phần mềm tại Đại học FPT với niềm đam mê xây dựng các ứng dụng web hiện đại. Tôi chú trọng kiến trúc component sạch sẽ, giao diện chuẩn xác từng chi tiết và trải nghiệm tương tác mượt mà.',
-      'Nền tảng kỹ thuật của tôi bao gồm JavaScript (ES6+), React, HTML5/CSS3 và Material-UI ở mảng Frontend, kết hợp kiến thức Backend cơ bản với Java Servlet và SQL Server — giúp tôi phối hợp hiệu quả trong toàn bộ quy trình phát triển sản phẩm.',
+      'Tôi là Nguyễn Đức Anh, sinh viên ngành Kỹ thuật Phần mềm tại Đại học FPT (TP. Hồ Chí Minh), tập trung vào lập trình Frontend và ứng dụng Web Full-Stack với TypeScript. Qua đồ án tốt nghiệp và các dự án nhóm, tôi đã đóng góp hơn 270 pull request cho các hệ thống đa vai trò, thông báo thời gian thực, công cụ bản nhạc/âm thanh tương tác và không gian học tập tích hợp AI.',
+      'Hệ công nghệ chính của tôi gồm React 19, TypeScript strict, Next.js 16, Material-UI, Ant Design 6 và TanStack Query — kết hợp kinh nghiệm làm việc trực tiếp với NestJS, Express, Prisma/PostgreSQL và MongoDB để đồng bộ chặt chẽ giữa giao diện và hợp đồng API thực tế.',
     ],
   },
   pillars: [
     {
       icon: 'layers',
-      title: { en: 'Component Architecture', vi: 'Kiến trúc Component' },
+      title: { en: 'Type-Safe Product Architecture', vi: 'Kiến trúc Web Type-Safe' },
       description: {
-        en: 'Modular, reusable React components backed by clean data separation and design tokens.',
-        vi: 'Thiết kế component React tách biệt, tái sử dụng cao dựa trên dữ liệu và design token nhất quán.',
+        en: 'Feature-sliced React & Next.js codebases backed by strict TypeScript, TanStack Query, and clear role-based routing.',
+        vi: 'Tổ chức mã nguồn React & Next.js theo từng nghiệp vụ với TypeScript strict, TanStack Query và phân quyền tuyến rõ ràng.',
       },
     },
     {
       icon: 'gauge',
-      title: { en: 'Web Performance', vi: 'Tối ưu hiệu năng' },
+      title: { en: 'Quality & Test Discipline', vi: 'Kiểm thử & Độ tin cậy' },
       description: {
-        en: 'Lazy loading, chunk splitting, compressed assets, and 60fps interaction budgets.',
-        vi: 'Lazy-loading, chia nhỏ bundle, tối ưu tài nguyên và đảm bảo khung hình mượt mà 60fps.',
+        en: 'Unit tests (Vitest), E2E suites (Playwright), strict linting (ESLint/Oxlint), and route-level code splitting for fast loads.',
+        vi: 'Kiểm thử đơn vị (Vitest), E2E (Playwright), lint chặt chẽ (ESLint/Oxlint) và tách bundle theo route để tải trang nhanh.',
       },
     },
     {
       icon: 'sparkles',
-      title: { en: 'UI/UX & 3D Craft', vi: 'Trải nghiệm UI/UX & 3D' },
+      title: { en: 'Rich Interactive Media & UI', vi: 'Giao diện & Tương tác Chuyên sâu' },
       description: {
-        en: 'Accessible interfaces (WCAG AA), responsive layouts, and thoughtful WebGL/Three.js integration.',
-        vi: 'Giao diện thân thiện tiếp cận (WCAG AA), responsive chuẩn mọi màn hình và tích hợp 3D WebGL tinh tế.',
+        en: 'Custom design systems, real-time SignalR feeds, interactive MusicXML/audio waveforms, and accessible 3D WebGL experiences.',
+        vi: 'Hệ thống design token nhất quán, dữ liệu thời gian thực SignalR, bản nhạc/sóng âm tương tác và đồ họa 3D WebGL tối ưu.',
       },
     },
   ],
@@ -174,8 +168,8 @@ export const SKILLS_CONTENT = {
     vi: 'Công nghệ & Kỹ năng',
   },
   subtitle: {
-    en: 'Organized by layer of the modern frontend development workflow.',
-    vi: 'Phân nhóm theo từng lớp công nghệ trong quy trình phát triển Frontend hiện đại.',
+    en: 'Technologies actively used across my production, capstone, and full-stack GitHub repositories.',
+    vi: 'Các công nghệ được sử dụng thực tế xuyên suốt đồ án tốt nghiệp và các dự án trên GitHub.',
   },
   groups: [
     {
@@ -183,40 +177,67 @@ export const SKILLS_CONTENT = {
       icon: 'code',
       title: { en: 'Core Frontend', vi: 'Nền tảng Frontend' },
       description: {
-        en: 'Semantic markup, modern JS, and reactive UI state.',
-        vi: 'Cấu trúc ngữ nghĩa, JavaScript hiện đại và quản lý UI reactive.',
+        en: 'Type-safe component engineering and modern React frameworks.',
+        vi: 'Phát triển giao diện an toàn kiểu dữ liệu với hệ sinh thái React hiện đại.',
       },
-      items: ['React 19', 'JavaScript (ES6+)', 'HTML5', 'CSS3 / Grid & Flex', 'TypeScript (Learning)'],
+      items: [
+        'TypeScript (Strict)',
+        'React 19',
+        'Next.js 16',
+        'JavaScript (ES6+)',
+        'HTML5 & CSS3',
+      ],
     },
     {
       id: 'ui-styling',
       icon: 'palette',
-      title: { en: 'UI, Styling & 3D', vi: 'UI, Styling & 3D' },
+      title: { en: 'UI Systems, Media & 3D', vi: 'Hệ thống UI, Media & 3D' },
       description: {
-        en: 'Design systems, responsive kits, and interactive WebGL.',
-        vi: 'Hệ thống thiết kế, giao diện responsive và đồ họa WebGL tương tác.',
+        en: 'Design systems, data visualization, audio/notation engines, and WebGL.',
+        vi: 'Hệ thống thiết kế, biểu đồ dữ liệu, công cụ bản nhạc/sóng âm và đồ họa 3D.',
       },
-      items: ['Material-UI (MUI)', 'Three.js', 'React Three Fiber', 'Drei', 'Responsive & A11y'],
+      items: [
+        'Material-UI (MUI)',
+        'Ant Design 6',
+        'Tailwind CSS',
+        'Three.js & R3F',
+        'Recharts',
+        'Verovio & WaveSurfer.js',
+      ],
     },
     {
       id: 'state-api',
       icon: 'database',
-      title: { en: 'State, API & Backend Basics', vi: 'State, API & Backend cơ bản' },
+      title: { en: 'State, Realtime & Backend', vi: 'State, Realtime & Backend' },
       description: {
-        en: 'Connecting client experiences to reliable server workflows.',
-        vi: 'Kết nối luồng dữ liệu client-server ổn định và rõ ràng.',
+        en: 'Server-state caching, real-time sockets, and full-stack REST APIs.',
+        vi: 'Quản lý state phía server, kết nối thời gian thực và xây dựng REST API.',
       },
-      items: ['React Hooks & Context', 'RESTful API / Fetch', 'Java Servlet & JSP', 'SQL Server'],
+      items: [
+        'TanStack Query 5',
+        'Redux Toolkit',
+        'React Router',
+        'SignalR',
+        'NestJS & Express',
+        'PostgreSQL (Prisma) & MongoDB',
+      ],
     },
     {
       id: 'tools',
       icon: 'wrench',
-      title: { en: 'Build & Workflow Tools', vi: 'Công cụ & Quy trình' },
+      title: { en: 'Testing, Build & Workflow', vi: 'Kiểm thử, Build & Quy trình' },
       description: {
-        en: 'Fast builds, code quality gates, and automated deployments.',
-        vi: 'Build nhanh, kiểm soát chất lượng mã nguồn và triển khai tự động.',
+        en: 'Monorepo tooling, automated testing, strict linting, and cloud deploys.',
+        vi: 'Công cụ monorepo, kiểm thử tự động, kiểm soát chất lượng mã và triển khai cloud.',
       },
-      items: ['Vite', 'Git & GitHub', 'ESLint', 'Vercel', 'Figma', 'Chrome DevTools'],
+      items: [
+        'Vite',
+        'Vitest & Testing Library',
+        'Playwright (E2E)',
+        'pnpm & Turborepo',
+        'Git & GitHub PRs',
+        'Vercel & Oxlint / ESLint',
+      ],
     },
   ],
 };
@@ -224,17 +245,17 @@ export const SKILLS_CONTENT = {
 export const PROJECTS_CONTENT = {
   sectionIndex: '03',
   title: {
-    en: 'Featured Projects',
-    vi: 'Dự án nổi bật',
+    en: 'Selected Projects',
+    vi: 'Dự án tiêu biểu',
   },
   subtitle: {
-    en: 'Presented as concise engineering case studies — problem, role, stack, and key technical highlights.',
-    vi: 'Trình bày theo dạng case study ngắn gọn — bài toán, vai trò, công nghệ và điểm nhấn kỹ thuật.',
+    en: 'Real engineering work verified from my GitHub — spanning my capstone platform, team monorepos, and full-stack web apps.',
+    vi: 'Các dự án kỹ thuật thực tế từ GitHub — từ đồ án tốt nghiệp, monorepo nhóm đến ứng dụng web full-stack.',
   },
   filters: [
-    { id: 'all', label: { en: 'All Projects', vi: 'Tất cả' } },
-    { id: 'frontend', label: { en: 'Frontend / React', vi: 'Frontend / React' } },
-    { id: 'fullstack', label: { en: 'Fullstack / Java', vi: 'Fullstack / Java' } },
+    { id: 'all', label: { en: 'All Work', vi: 'Tất cả' } },
+    { id: 'frontend', label: { en: 'Frontend / UI', vi: 'Frontend / UI' } },
+    { id: 'fullstack', label: { en: 'Full-Stack', vi: 'Full-Stack' } },
   ],
   labels: {
     problem: { en: 'Problem', vi: 'Bài toán' },
@@ -247,118 +268,257 @@ export const PROJECTS_CONTENT = {
   },
   items: [
     {
-      id: 'interactive-3d-portfolio',
+      id: 'harmonia-web',
       category: 'frontend',
       featured: true,
       year: '2026',
-      accent: '#3B82F6',
+      accent: '#2563EB',
+      repoFullName: 'Harmonia-FA26SE066-GFA143/Harmonia-Web',
+      stats: {
+        en: '349 commits · 220 PRs · Live on Vercel',
+        vi: '349 commits · 220 PRs · Đang chạy trên Vercel',
+      },
       title: {
-        en: 'Interactive 3D Developer Portfolio',
-        vi: 'Portfolio 3D Tương Tác cho Frontend Dev',
+        en: 'Harmonia — Parish Choir & Liturgical Music Platform',
+        vi: 'Harmonia — Nền tảng Điều phối Ca đoàn & Âm nhạc Phụng vụ',
       },
       tagline: {
-        en: 'Bilingual React 19 + MUI + Three.js portfolio engineered for 60fps and high Lighthouse scores.',
-        vi: 'Portfolio song ngữ React 19 + MUI + Three.js tối ưu 60fps và hiệu năng Lighthouse cao.',
+        en: 'FPT University Capstone web client connecting priests, choir directors, and admins with interactive sheet music, rehearsals, and real-time SignalR alerts.',
+        vi: 'Ứng dụng web đồ án tốt nghiệp ĐH FPT kết nối Cha xứ, Ca trưởng và Quản trị viên với phòng tập bản nhạc tương tác, lịch phụng vụ và thông báo SignalR thời gian thực.',
       },
       role: {
-        en: 'Frontend Developer & UI/UX Designer',
-        vi: 'Frontend Developer & Thiết kế UI/UX',
+        en: 'Lead Web Frontend Developer (Capstone FA26SE066)',
+        vi: 'Lead Web Frontend Developer (Đồ án tốt nghiệp FA26SE066)',
       },
       problem: {
-        en: 'Static text-only developer portfolios rarely demonstrate real-world UI engineering, animation polish, or WebGL performance discipline.',
-        vi: 'Các trang portfolio dạng văn bản tĩnh khó thể hiện trực quan năng lực kỹ thuật UI, tư duy tối ưu hiệu năng và khả năng làm việc với đồ họa 3D web.',
+        en: 'Parish choir preparation was fragmented across chat apps, PDFs, and spreadsheets — leaving directors without a single view of missing songs, rehearsal readiness, or member assignments.',
+        vi: 'Công tác chuẩn bị của ca đoàn bị phân mảnh qua nhóm chat, file PDF và bảng tính — khiến Ca trưởng khó nắm ngay bài hát còn thiếu, tiến độ tập luyện và phân công phục vụ.',
       },
       highlights: {
         en: [
-          'Compressed CC0 GLB model by 84% (2.08 MB → 347 KB) via gltf-transform (meshopt + WebP) with dynamic CanvasTexture terminal glow.',
-          'Lazy-loaded 3D Canvas chunk, IntersectionObserver auto-pause off-screen, PerformanceMonitor adaptive DPR, and mobile fallback.',
-          'Built unified MUI Dark/Light design tokens, WCAG AA contrast, and seamless EN/VI language switching.',
+          'Sole web frontend author (349 commits, 220 PRs, 3.4 MB strict TypeScript) delivering 3 dedicated role workspaces (/director, /priest, /admin), URL-synced sheet-music library, and Recharts analytics.',
+          'Built an interactive Practice Room integrating Verovio (live MusicXML note highlighting & auto-scroll), WaveSurfer.js audio waveforms, synced lyrics, MIDI speed control (0.75×–1.15×), and rehearsal recording.',
+          'Wired TanStack Query 5, React Router 8, Ant Design 6, and @microsoft/signalr real-time to-do drawers, backed by Vitest unit tests, Playwright E2E tests, and Vercel CSP security headers.',
         ],
         vi: [
-          'Nén mô hình 3D CC0 GLB giảm 84% dung lượng (2.08 MB → 347 KB) bằng gltf-transform (meshopt + WebP) kết hợp màn hình phát sáng CanvasTexture.',
-          'Tách chunk 3D với React.lazy, tự động tạm dừng render khi cuộn qua Hero, tự động giảm DPR theo FPS và fallback gọn nhẹ trên mobile.',
-          'Xây dựng hệ thống MUI Dark/Light token đồng bộ, tương phản chuẩn WCAG AA và chuyển đổi song ngữ Anh/Việt mượt mà.',
+          'Phụ trách chính toàn bộ Web Frontend (349 commits, 220 PRs, 3.4 MB TypeScript strict) với 3 không gian vai trò (/director, /priest, /admin), kho bài hát đồng bộ URL và báo cáo biểu đồ Recharts.',
+          'Xây dựng Phòng luyện tập tích hợp Verovio (tô sáng nốt đang hát & tự cuộn trang), sóng âm WaveSurfer.js, lời chạy theo nhạc, chỉnh tốc độ MIDI/audio (0,75×–1,15×) và thu âm buổi tập.',
+          'Triển khai TanStack Query 5, React Router 8, Ant Design 6 và thông báo tức thì @microsoft/signalr, kiểm chứng bằng Vitest, Playwright E2E và cấu hình bảo mật CSP trên Vercel.',
         ],
       },
-      techStack: ['React 19', 'Vite 7', 'Material-UI', 'Three.js', 'R3F / Drei', 'Vercel'],
-      githubUrl: 'https://github.com/NguynDucAnh/portfolio-website',
-      demoUrl: 'https://portfolio-website-three-beta-38.vercel.app/',
+      techStack: [
+        'React 19',
+        'TypeScript',
+        'Ant Design 6',
+        'TanStack Query 5',
+        'SignalR',
+        'Verovio & WaveSurfer.js',
+        'Playwright & Vitest',
+      ],
+      githubUrl: 'https://github.com/Harmonia-FA26SE066-GFA143/Harmonia-Web',
+      demoUrl: 'https://harmonia-web-ten.vercel.app',
     },
     {
-      id: 'react-task-manager',
+      id: 'skillhub-monorepo',
+      category: 'fullstack',
+      featured: true,
+      year: '2026',
+      accent: '#3B82F6',
+      repoFullName: 'memora-alpha/skillhub',
+      stats: {
+        en: '121 commits · 18 PRs · Monorepo',
+        vi: '121 commits · 18 PRs · Monorepo',
+      },
+      title: {
+        en: 'SkillHub — Peer Skill-Sharing Platform',
+        vi: 'SkillHub — Nền tảng Chia sẻ & Học Kỹ năng Cộng đồng',
+      },
+      tagline: {
+        en: 'Multi-workspace pnpm & Turborepo monorepo powering a Next.js 16 web app and NestJS API for peer mentoring, study materials, and credit fee policies.',
+        vi: 'Hệ thống monorepo pnpm & Turborepo gồm Next.js 16 và NestJS phục vụ kết nối trao đổi kỹ năng, kho học liệu và chính sách phí tín chỉ có phiên bản.',
+      },
+      role: {
+        en: 'Full-Stack Web Contributor (Next.js & NestJS)',
+        vi: 'Full-Stack Web Contributor (Next.js & NestJS)',
+      },
+      problem: {
+        en: 'Peer learning marketplaces require cohesive user, staff, and admin workflows alongside auditable credit fee rules and safe buyer/review material transactions.',
+        vi: 'Nền tảng trao đổi kỹ năng cần luồng giao diện đồng nhất cho người dùng, nhân viên và quản trị viên song song với quy tắc phí tín chỉ minh bạch và giao dịch học liệu an toàn.',
+      },
+      highlights: {
+        en: [
+          'Redesigned both the user-facing web experience (PR #115) and Admin/Staff operational portals (PR #117) in the Next.js 16 + React 19 + TanStack Query workspace to match SRS 1.7 workflows.',
+          'Implemented configurable, versioned credit fee policies with draft-locking safeguards (PR #123, #140) spanning the Next.js UI and NestJS credit service.',
+          'Hardened study-material buyer/review flows, SQL query aliasing, and learning-path scheduling validation across PostgreSQL (Prisma), MongoDB (Mongoose), and Redis/BullMQ.',
+        ],
+        vi: [
+          'Thiết kế lại toàn diện giao diện người dùng cuối (PR #115) và cổng quản trị Admin/Staff (PR #117) trong workspace Next.js 16 + React 19 + TanStack Query theo đặc tả SRS 1.7.',
+          'Xây dựng tính năng cấu hình chính sách phí tín chỉ theo phiên bản kèm cơ chế khóa bản nháp (PR #123, #140) xuyên suốt frontend Next.js và dịch vụ NestJS.',
+          'Gia cố luồng mua & đánh giá học liệu, kiểm tra ràng buộc lịch học và truy vấn SQL trên kiến trúc PostgreSQL (Prisma), MongoDB (Mongoose) và Redis/BullMQ.',
+        ],
+      },
+      techStack: [
+        'Next.js 16',
+        'TypeScript',
+        'NestJS',
+        'Prisma / PostgreSQL',
+        'MongoDB & Redis',
+        'Turborepo & pnpm',
+      ],
+      githubUrl: 'https://github.com/memora-alpha/skillhub',
+      demoUrl: '',
+    },
+    {
+      id: 'documind-ai',
       category: 'frontend',
       featured: true,
-      year: '2025',
-      accent: '#60A5FA',
+      year: '2026',
+      accent: '#1D4ED8',
+      repoFullName: 'trieu-teach/SWPBl3',
+      stats: {
+        en: '10 PRs · Multi-role AI Workspace',
+        vi: '10 PRs · Hệ thống AI đa vai trò',
+      },
       title: {
-        en: 'Task Management Web App',
-        vi: 'Ứng dụng Quản lý Công việc (React)',
+        en: 'DocuMind — AI Study Document Platform',
+        vi: 'DocuMind — Nền tảng Tài liệu Học tập AI Trích dẫn Nguồn',
       },
       tagline: {
-        en: 'Responsive single-page task organizer built with React and Vite for fast daily workflows.',
-        vi: 'Ứng dụng SPA quản lý công việc cá nhân xây dựng bằng React và Vite với giao diện responsive.',
+        en: 'React 19 + Material-UI 9 web application for uploading, previewing, and chatting with study documents using source-cited AI alongside moderation and subscription portals.',
+        vi: 'Ứng dụng React 19 + Material-UI 9 cho phép tải lên, xem trước tài liệu và hỏi đáp AI có trích dẫn nguồn, kèm cổng kiểm duyệt và quản trị gói đăng ký.',
       },
       role: {
-        en: 'Solo Frontend Developer',
-        vi: 'Frontend Developer (Cá nhân)',
+        en: 'Frontend Developer (SWP Team Project)',
+        vi: 'Frontend Developer (Dự án nhóm SWP)',
       },
       problem: {
-        en: 'Users needed a lightweight, distraction-free interface to create, track, and update daily tasks across desktop and mobile without page reloads.',
-        vi: 'Người dùng cần một công cụ gọn nhẹ, không gây xao nhãng để tạo, theo dõi và cập nhật đầu việc hàng ngày mượt mà trên cả máy tính lẫn điện thoại.',
+        en: 'Students reviewing dense course materials needed cited AI answers and instant document previews, while moderators and admins needed structured violation, appeal, and subscription controls.',
+        vi: 'Sinh viên cần công cụ hỏi đáp AI có trích dẫn nguồn và xem trước tài liệu ngay trên trình duyệt, trong khi quản trị viên cần hệ thống kiểm duyệt vi phạm, khiếu nại và gói dịch vụ rõ ràng.',
       },
       highlights: {
         en: [
-          'Structured reusable component hierarchy with predictable React state and clean form handling.',
-          'Responsive layout adapting smoothly from mobile screens to desktop viewports.',
-          'Fast HMR development & optimized static bundling powered by Vite.',
+          'Structured a lazy-loaded React 19 + MUI 9 SPA with AuthProvider route guards (RequireAuth / GuestGuard), toast notifications, and persistent light/dark theming.',
+          'Delivered end-to-end study flows including Document & Community Libraries, AI Workspace & Markdown Chat, in-browser DOCX/Excel preview (docx-preview, read-excel-file), and payment callbacks.',
+          'Built dedicated Moderator and Admin consoles featuring Recharts analytics dashboards, keyword moderation, appeal reviews, violation reports, and audit/download logs.',
         ],
         vi: [
-          'Tổ chức cây component tái sử dụng tốt với luồng quản lý state React rõ ràng và xử lý form gọn gàng.',
-          'Giao diện responsive thích ứng linh hoạt từ màn hình di động tới máy tính để bàn.',
-          'Đóng gói nhanh và tối ưu bundle tĩnh bằng Vite.',
+          'Xây dựng SPA React 19 + MUI 9 tách chunk theo tuyến với React.lazy, lớp bảo vệ tuyến AuthProvider (RequireAuth / GuestGuard) và chuyển đổi sáng/tối.',
+          'Triển khai các luồng học tập gồm Thư viện cá nhân & cộng đồng, Không gian AI & Chat Markdown, xem trước DOCX/Excel trực tiếp trên web (docx-preview, read-excel-file) và thanh toán gói.',
+          'Phát triển khu vực Moderator & Admin với biểu đồ Recharts, quản lý từ khóa kiểm duyệt, xử lý khiếu nại, báo cáo vi phạm và nhật ký tải/kiểm toán.',
         ],
       },
-      techStack: ['React', 'Vite', 'JavaScript (ES6+)', 'CSS3', 'Responsive UI'],
-      githubUrl: 'https://github.com/NguynDucAnh/my-react-app',
-      demoUrl: '', // TODO: Add live demo URL when deployed
+      techStack: [
+        'React 19',
+        'Material-UI 9',
+        'Vite 7',
+        'React Router 7',
+        'Firebase',
+        'Recharts',
+        'Axios',
+      ],
+      githubUrl: 'https://github.com/trieu-teach/SWPBl3',
+      demoUrl: '',
     },
     {
-      id: 'exam-management-system',
+      id: 'simplequiz-fullstack',
       category: 'fullstack',
       featured: false,
-      year: '2025',
-      accent: '#2563EB',
+      year: '2026',
+      accent: '#0284C7',
+      repoFullName: 'NguynDucAnh/AS4_FE',
+      stats: {
+        en: 'Solo Full-Stack · Paired FE + BE Repos',
+        vi: 'Full-Stack Cá nhân · Cặp Repo FE + BE',
+      },
       title: {
-        en: 'Exam & User Management System',
-        vi: 'Hệ thống Quản lý Kỳ thi & Người dùng',
+        en: 'SimpleQuiz — Full-Stack Quiz & Auth Platform',
+        vi: 'SimpleQuiz — Hệ thống Trắc nghiệm & Xác thực Full-Stack',
       },
       tagline: {
-        en: 'Server-rendered academic management portal powered by Java Servlet, MVC architecture, and SQL Server.',
-        vi: 'Cổng quản lý học vụ và người dùng xây dựng theo mô hình MVC với Java Servlet và SQL Server.',
+        en: 'End-to-end MERN quiz application pairing a Redux Toolkit + React 19 client (AS4_FE) with a JWT-secured Express 5 & MongoDB REST API (AS3_BE_Auth).',
+        vi: 'Ứng dụng trắc nghiệm MERN hoàn chỉnh kết nối frontend React 19 + Redux Toolkit (AS4_FE) với REST API Express 5 & MongoDB bảo mật JWT (AS3_BE_Auth).',
       },
       role: {
-        en: 'Fullstack Student Developer',
-        vi: 'Lập trình viên Fullstack (Đồ án PRJ301)',
+        en: 'Solo Full-Stack Developer',
+        vi: 'Full-Stack Developer (Cá nhân)',
       },
       problem: {
-        en: 'Managing student accounts, exam schedules, and role permissions manually via spreadsheets leads to inconsistent records and slow lookups.',
-        vi: 'Quản lý tài khoản người dùng, lịch thi và phân quyền thủ công dễ phát sinh sai lệch dữ liệu và mất thời gian tra cứu.',
+        en: 'Building a reliable assessment tool requires clean separation between student quiz-taking flows, admin question/quiz CRUD, and stateless JWT role authorization.',
+        vi: 'Một hệ thống trắc nghiệm tin cậy cần tách bạch luồng làm bài của người dùng, nghiệp vụ CRUD câu hỏi/đề thi cho quản trị và phân quyền bảo mật bằng JWT.',
       },
       highlights: {
         en: [
-          'Implemented clean MVC separation with Java Servlets, DAO data access layer, and relational SQL Server schema.',
-          'Built CRUD workflows, session-based authentication, and server-side validation for reliable data integrity.',
-          'Designed clear administrative views for browsing, searching, and updating user and exam records.',
+          'Architected a centralized Axios service layer in AS4_FE with automatic Bearer token injection, Redux Toolkit state slices, and role-separated user/admin routes.',
+          'Built the companion Express 5 + MongoDB/Mongoose REST API (AS3_BE_Auth) with bcryptjs password hashing, JWT authentication, and admin middleware guards.',
+          'Authored full endpoint documentation (API_DOCUMENTATION.md, FRONTEND_API_REFERENCE.md) and cloud deployment manifests for Render and Vercel.',
         ],
         vi: [
-          'Triển khai kiến trúc MVC tách bạch với Java Servlet, tầng truy xuất dữ liệu DAO và lược đồ quan hệ SQL Server.',
-          'Xây dựng đầy đủ nghiệp vụ CRUD, xác thực bằng Session và kiểm tra hợp lệ dữ liệu phía server.',
-          'Thiết kế giao diện quản trị trực quan hỗ trợ tra cứu, lọc và cập nhật bản ghi nhanh chóng.',
+          'Thiết kế tầng dịch vụ Axios tập trung trong AS4_FE tự động đính kèm Bearer token, quản lý state bằng Redux Toolkit và phân tuyến rõ cho người dùng & quản trị.',
+          'Xây dựng REST API Express 5 + MongoDB/Mongoose đồng hành (AS3_BE_Auth) với mã hóa mật khẩu bcryptjs, xác thực JWT và middleware kiểm soát quyền admin.',
+          'Biên soạn đầy đủ tài liệu API (API_DOCUMENTATION.md, FRONTEND_API_REFERENCE.md) cùng cấu hình triển khai cloud trên Render và Vercel.',
         ],
       },
-      techStack: ['Java Servlet', 'JSP', 'SQL Server', 'JDBC / DAO', 'HTML5 / CSS3'],
-      githubUrl: 'https://github.com/NguynDucAnh/PRJ301/tree/main/ExamManagementSystem',
+      techStack: [
+        'React 19',
+        'Redux Toolkit',
+        'Express 5',
+        'MongoDB / Mongoose',
+        'JWT & bcryptjs',
+        'Bootstrap 5',
+      ],
+      githubUrl: 'https://github.com/NguynDucAnh/AS4_FE',
+      secondaryGithubUrl: 'https://github.com/NguynDucAnh/AS3_BE_Auth',
       demoUrl: '',
+    },
+    {
+      id: 'interactive-3d-portfolio',
+      category: 'frontend',
+      featured: false,
+      year: '2026',
+      accent: '#60A5FA',
+      repoFullName: 'NguynDucAnh/portfolio-website',
+      stats: {
+        en: 'Live on Vercel · Bilingual EN/VI + 3D',
+        vi: 'Đang chạy trên Vercel · Song ngữ + 3D',
+      },
+      title: {
+        en: 'Interactive 3D Developer Portfolio',
+        vi: 'Portfolio 3D Tương Tác Cá Nhân',
+      },
+      tagline: {
+        en: 'Bilingual EN/VI React 19 + Material-UI 9.6 + Three.js portfolio engineered with adaptive WebGL rendering, Dark/Light tokens, and strict accessibility.',
+        vi: 'Trang portfolio song ngữ Anh/Việt xây dựng với React 19 + Material-UI 9.6 + Three.js, tối ưu hiệu năng WebGL thích ứng, Dark/Light mode và chuẩn tiếp cận.',
+      },
+      role: {
+        en: 'Frontend Developer & UI Designer',
+        vi: 'Frontend Developer & Thiết kế UI',
+      },
+      problem: {
+        en: 'Developer portfolios often sacrifice load speed and accessibility for visual gimmicks, or stay completely static without demonstrating interactive UI craftsmanship.',
+        vi: 'Nhiều trang portfolio hoặc đánh đổi tốc độ tải và khả năng tiếp cận lấy hiệu ứng nặng nề, hoặc quá đơn điệu không thể hiện rõ năng lực kỹ thuật giao diện.',
+      },
+      highlights: {
+        en: [
+          'Code-split Three.js & React Three Fiber into a lazy-loaded chunk with IntersectionObserver off-screen pausing, PerformanceMonitor adaptive DPR, and mobile lite fallback.',
+          'Engineered unified MUI 9.6 Dark/Light design tokens, WCAG AA contrast ratios, reduced-motion support, and instant EN/VI language switching.',
+          'Structured all portfolio content in a single verified bilingual data layer deployed continuously to Vercel with zero ESLint errors.',
+        ],
+        vi: [
+          'Tách chunk Three.js & React Three Fiber bằng React.lazy, tự động tạm dừng render khi cuộn khỏi khung nhìn, thích ứng DPR theo FPS và chế độ gọn nhẹ cho di động.',
+          'Xây dựng hệ thống design token MUI 9.6 Dark/Light đồng bộ, đảm bảo độ tương phản WCAG AA, hỗ trợ prefers-reduced-motion và chuyển đổi Anh/Việt tức thì.',
+          'Tổ chức toàn bộ nội dung trong lớp dữ liệu song ngữ tách biệt, triển khai liên tục trên Vercel và kiểm soát sạch lỗi ESLint.',
+        ],
+      },
+      techStack: [
+        'React 19',
+        'Vite 7',
+        'Material-UI 9.6',
+        'Three.js',
+        'React Three Fiber',
+        'Vercel',
+      ],
+      githubUrl: 'https://github.com/NguynDucAnh/portfolio-website',
+      demoUrl: 'https://portfolio-website-three-beta-38.vercel.app/',
     },
   ],
 };
@@ -370,45 +530,63 @@ export const EXPERIENCE_CONTENT = {
     vi: 'Hành trình & Học vấn',
   },
   subtitle: {
-    en: 'Academic background, hands-on engineering milestones, and continuous growth.',
-    vi: 'Nền tảng học thuật, các cột mốc thực hành kỹ thuật và quá trình phát triển chuyên môn.',
+    en: 'Verified engineering milestones across my capstone project, collaborative product repos, and university degree.',
+    vi: 'Các cột mốc kỹ thuật thực tế qua đồ án tốt nghiệp, dự án sản phẩm nhóm và chương trình đào tạo đại học.',
   },
   items: [
     {
-      id: 'fe-focus',
+      id: 'harmonia-capstone',
       type: 'milestone',
-      period: { en: '2025 — Present', vi: '2025 — Hiện tại' },
+      period: { en: 'Sep 2026 — Dec 2026', vi: '09/2026 — 12/2026' },
       title: {
-        en: 'Frontend Engineering & Interactive Web Projects',
-        vi: 'Phát triển Frontend & Dự án Web Tương tác',
+        en: 'Lead Web Frontend Developer — Harmonia Capstone',
+        vi: 'Lead Web Frontend Developer — Đồ án Tốt nghiệp Harmonia',
       },
       organization: {
-        en: 'Independent Projects & Open Source',
-        vi: 'Dự án cá nhân & Thực hành thực tế',
+        en: 'FPT University Capstone · Group FA26SE066',
+        vi: 'Đồ án Tốt nghiệp Đại học FPT · Nhóm FA26SE066',
       },
       description: {
-        en: 'Focusing deeply on React architecture, Material-UI design systems, REST API integration, Web Performance (Core Web Vitals), and interactive 3D graphics with Three.js & React Three Fiber.',
-        vi: 'Tập trung chuyên sâu vào kiến trúc React, hệ thống giao diện Material-UI, tích hợp REST API, tối ưu hiệu năng Web (Core Web Vitals) và đồ họa 3D tương tác với Three.js & R3F.',
+        en: 'Architected and delivered the entire Harmonia-Web client (349 commits, 220 PRs) in strict TypeScript & React 19, integrating Verovio sheet-music rendering, WaveSurfer.js audio playback, SignalR real-time updates, and Playwright/Vitest test coverage aligned with a .NET backend team.',
+        vi: 'Thiết kế và xây dựng toàn bộ ứng dụng Harmonia-Web (349 commits, 220 PRs) bằng TypeScript strict & React 19, tích hợp bản nhạc Verovio, sóng âm WaveSurfer.js, thông báo SignalR và kiểm thử Vitest/Playwright phối hợp cùng nhóm backend .NET.',
       },
-      tags: ['React 19', 'Material-UI', 'Three.js', 'Web Performance'],
+      tags: ['React 19', 'TypeScript', 'Ant Design 6', 'TanStack Query', 'SignalR', 'Playwright'],
+    },
+    {
+      id: 'team-fullstack-2026',
+      type: 'milestone',
+      period: { en: '2026', vi: '2026' },
+      title: {
+        en: 'Full-Stack & Frontend Product Engineering',
+        vi: 'Phát triển Sản phẩm Web Full-Stack & Frontend',
+      },
+      organization: {
+        en: 'SkillHub (memora-alpha) · DocuMind (SWPBl3) · Independent',
+        vi: 'SkillHub (memora-alpha) · DocuMind (SWPBl3) · Dự án cá nhân',
+      },
+      description: {
+        en: 'Shipped 121 commits across Next.js 16 and NestJS (PostgreSQL/Prisma, MongoDB, Redis) in the SkillHub Turborepo monorepo, built React 19 + MUI 9 AI document workflows for DocuMind, and developed solo MERN applications (SimpleQuiz) and interactive 3D web experiences.',
+        vi: 'Đóng góp 121 commits trên Next.js 16 và NestJS (PostgreSQL/Prisma, MongoDB, Redis) trong monorepo SkillHub, phát triển giao diện tài liệu AI React 19 + MUI 9 cho DocuMind và tự xây dựng các dự án MERN (SimpleQuiz) cùng web 3D tương tác.',
+      },
+      tags: ['Next.js 16', 'NestJS', 'Material-UI 9', 'Redux Toolkit', 'PostgreSQL', 'MongoDB'],
     },
     {
       id: 'fpt-university',
       type: 'education',
-      period: { en: '2022 — 2026 (Expected)', vi: '2022 — 2026 (Dự kiến)' },
+      period: { en: '2022 — 2026', vi: '2022 — 2026' },
       title: {
         en: 'B.Sc. in Software Engineering',
         vi: 'Kỹ sư Kỹ thuật Phần mềm (Software Engineering)',
       },
       organization: {
-        en: 'FPT University',
-        vi: 'Đại học FPT',
+        en: 'FPT University — Ho Chi Minh City',
+        vi: 'Đại học FPT — Cơ sở TP. Hồ Chí Minh',
       },
       description: {
-        en: 'Senior-year undergraduate studying software architecture, web application development (PRJ301), database design (SQL Server), data structures & algorithms, and agile teamwork.',
-        vi: 'Sinh viên năm cuối chuyên ngành Kỹ thuật Phần mềm — trang bị nền tảng kiến trúc phần mềm, phát triển ứng dụng Web (PRJ301), thiết kế CSDL (SQL Server), cấu trúc dữ liệu & làm việc nhóm.',
+        en: 'Completed core software engineering curriculum spanning web architecture, database systems, software testing, and team capstone delivery — progressing from Java Web & SQL foundations to modern TypeScript/React full-stack engineering.',
+        vi: 'Hoàn thiện nền tảng Kỹ thuật Phần mềm gồm kiến trúc web, hệ quản trị CSDL, kiểm thử phần mềm và triển khai đồ án nhóm — phát triển từ nền tảng Java Web & SQL đến kỹ thuật full-stack TypeScript/React hiện đại.',
       },
-      tags: ['Software Engineering', 'Java Web', 'SQL Server', 'Agile / Git'],
+      tags: ['Software Engineering', 'TypeScript', 'Web Architecture', 'Testing & Agile'],
     },
   ],
 };
@@ -420,16 +598,16 @@ export const CONTACT_CONTENT = {
     vi: 'Liên hệ',
   },
   subtitle: {
-    en: 'Looking for a dedicated Frontend Developer or intern? Send a message or connect directly.',
-    vi: 'Bạn đang tìm kiếm một Frontend Developer tận tâm cho đội ngũ? Hãy gửi tin nhắn hoặc kết nối trực tiếp.',
+    en: 'Looking for a Frontend or Full-Stack TypeScript developer? Send a message or connect directly.',
+    vi: 'Bạn đang tìm kiếm lập trình viên Frontend hoặc Full-Stack TypeScript? Hãy gửi tin nhắn hoặc kết nối trực tiếp.',
   },
   directTitle: {
     en: 'Direct Channels',
-    vi: 'Kênh kết nối nhanh',
+    vi: 'Kênh kết nối trực tiếp',
   },
   directDescription: {
-    en: 'I typically respond within 24 hours. Feel free to reach out about frontend roles, freelance UI work, or technical collaborations.',
-    vi: 'Tôi thường phản hồi trong vòng 24 giờ. Rất sẵn lòng trao đổi về cơ hội việc làm Frontend, hợp tác dự án UI/UX hoặc học hỏi kỹ thuật.',
+    en: 'I typically respond within 24 hours. Happy to discuss Frontend Developer roles, React/Next.js product teams, or technical collaborations.',
+    vi: 'Tôi thường phản hồi trong vòng 24 giờ. Rất sẵn lòng trao đổi về cơ hội Frontend Developer, dự án React/Next.js hoặc hợp tác kỹ thuật.',
   },
   copyEmail: { en: 'Copy email', vi: 'Sao chép email' },
   copiedToast: { en: 'Email copied to clipboard!', vi: 'Đã sao chép địa chỉ email!' },
@@ -490,11 +668,11 @@ export const UI_LABELS = {
   },
   scene3d: {
     ariaLabel: {
-      en: 'Interactive 3D classic developer laptop model. Drag to rotate 360 degrees, click the screen to cycle themes.',
-      vi: 'Mô hình 3D laptop tương tác. Kéo để xoay 360 độ, nhấn vào màn hình để đổi chế độ hiển thị.',
+      en: 'Interactive 3D developer showcase. Drag to rotate 360 degrees and click to cycle featured project views.',
+      vi: 'Mô hình 3D tương tác giới thiệu dự án. Kéo để xoay 360 độ và nhấn để chuyển đổi góc nhìn dự án.',
     },
-    dragHint: { en: 'Drag to orbit 360° • Click screen', vi: 'Kéo để xoay 360° • Nhấn màn hình' },
-    loading: { en: 'Loading 3D workspace...', vi: 'Đang tải mô hình 3D...' },
+    dragHint: { en: 'Drag to orbit · Click to cycle', vi: 'Kéo để xoay · Nhấn để chuyển' },
+    loading: { en: 'Loading 3D showcase...', vi: 'Đang tải không gian 3D...' },
     pauseRotate: { en: 'Pause rotation', vi: 'Tạm dừng xoay' },
     playRotate: { en: 'Resume rotation', vi: 'Tiếp tục xoay' },
     resetView: { en: 'Reset view', vi: 'Đặt lại góc nhìn' },
@@ -511,7 +689,7 @@ export const UI_LABELS = {
       en: 'Your browser or device currently limits WebGL rendering. All portfolio content remains fully interactive.',
       vi: 'Trình duyệt hoặc thiết bị hiện giới hạn WebGL. Toàn bộ nội dung portfolio vẫn hoạt động đầy đủ.',
     },
-    creditPrefix: { en: '3D Asset:', vi: 'Mô hình 3D:' },
+    creditPrefix: { en: '3D Scene:', vi: 'Khung cảnh 3D:' },
   },
   footer: {
     builtWith: {
