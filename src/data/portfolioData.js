@@ -518,12 +518,12 @@ export const PROJECTS_CONTENT = {
         en: [
           'Code-split Three.js & React Three Fiber into a lazy-loaded chunk with IntersectionObserver off-screen pausing, PerformanceMonitor adaptive DPR, and mobile lite fallback.',
           'Engineered unified MUI 9.6 Dark/Light design tokens, WCAG AA contrast ratios, reduced-motion support, and instant EN/VI language switching.',
-          'Structured all portfolio content in a single verified bilingual data layer deployed on Vercel with zero ESLint errors.',
+          'Structured all portfolio content in a single verified bilingual data layer deployed continuously to Vercel with zero ESLint errors.',
         ],
         vi: [
           'Tách chunk Three.js & React Three Fiber bằng React.lazy, tự động tạm dừng render khi cuộn khỏi khung nhìn, thích ứng DPR theo FPS và chế độ gọn nhẹ cho di động.',
           'Xây dựng hệ thống design token MUI 9.6 Dark/Light đồng bộ, đảm bảo độ tương phản WCAG AA, hỗ trợ prefers-reduced-motion và chuyển đổi Anh/Việt tức thì.',
-          'Tổ chức toàn bộ nội dung trong lớp dữ liệu song ngữ tách biệt, triển khai trên Vercel và kiểm soát sạch lỗi ESLint.',
+          'Tổ chức toàn bộ nội dung trong lớp dữ liệu song ngữ tách biệt, triển khai liên tục trên Vercel và kiểm soát sạch lỗi ESLint.',
         ],
       },
       techStack: [
