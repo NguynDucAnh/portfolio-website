@@ -152,7 +152,7 @@ export default function Contact({ onNotify }) {
       id="contact"
       component="section"
       sx={{
-        py: { xs: 9, md: 13 },
+        py: { xs: 7, md: 13 },
         borderTop: `1px solid ${theme.palette.divider}`,
       }}
     >
@@ -183,11 +183,11 @@ export default function Contact({ onNotify }) {
                   <Box>
                     <Typography
                       variant="overline"
-                      sx={{ color: accentColor, display: 'block', mb: 0.75, fontSize: '0.72rem' }}
+                      sx={{ color: accentColor, display: 'block', mb: 0.75, fontSize: '0.75rem' }}
                     >
                       {t(CONTACT_CONTENT.directTitle)}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" color="textSecondary">
                       {t(CONTACT_CONTENT.directDescription)}
                     </Typography>
                   </Box>
@@ -219,7 +219,7 @@ export default function Contact({ onNotify }) {
                         aria-live="polite"
                         sx={{
                           color: 'success.main',
-                          fontSize: '0.72rem',
+                          fontSize: '0.75rem',
                           fontWeight: 500,
                           minHeight: '1.1em',
                         }}
@@ -236,8 +236,11 @@ export default function Contact({ onNotify }) {
                       <Link
                         href={`mailto:${PROFILE.email}`}
                         underline="hover"
-                        color="text.primary"
+                        color="textPrimary"
                         sx={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          minHeight: { xs: 44, md: 0 },
                           fontSize: { xs: '0.88rem', sm: '0.94rem' },
                           fontWeight: 600,
                           overflowWrap: 'anywhere',
@@ -258,8 +261,8 @@ export default function Contact({ onNotify }) {
                             onClick={handleCopyEmail}
                             aria-label={t(CONTACT_CONTENT.copyEmail)}
                             sx={{
-                              width: 34,
-                              height: 34,
+                              width: { xs: 44, md: 40 },
+                              height: { xs: 44, md: 40 },
                               color: copied ? 'success.main' : 'text.secondary',
                               border: `1px solid ${
                                 copied ? theme.palette.success.main : theme.palette.divider
@@ -353,7 +356,7 @@ export default function Contact({ onNotify }) {
                               )}
                               <Box>
                                 <Typography variant="subtitle2">{social.label}</Typography>
-                                <Typography variant="caption" color="text.secondary">
+                                <Typography variant="caption" color="textSecondary">
                                   {social.handle}
                                 </Typography>
                               </Box>
@@ -377,7 +380,7 @@ export default function Contact({ onNotify }) {
                     >
                       <MapPin size={14} aria-hidden="true" />
                     </Box>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" color="textSecondary">
                       {t(PROFILE.location)} · {t(PROFILE.availability)}
                     </Typography>
                   </Stack>
@@ -463,8 +466,8 @@ export default function Contact({ onNotify }) {
                       pt: 0.5,
                     }}
                   >
-                    <Typography variant="caption" color="text.secondary" sx={{ maxWidth: '46ch' }}>
-                      {t(CONTACT_CONTENT.form.helperMailto)}
+                    <Typography variant="caption" color="textSecondary" sx={{ maxWidth: '46ch' }}>
+                      {SITE_CONFIG.formspreeEndpoint ? '' : t(CONTACT_CONTENT.form.helperMailto)}
                     </Typography>
 
                     <Magnetic sx={{ alignSelf: { xs: 'flex-start', sm: 'auto' }, flexShrink: 0 }}>

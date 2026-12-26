@@ -26,7 +26,7 @@ import { UI_LABELS } from '../../data/portfolioData';
 const HeroCanvas = lazy(() => import('./HeroCanvas'));
 
 const STAGE_PROJECTS = [
-  { id: 'harmonia-web', label: 'Harmonia-Web', meta: '349 commits · Verovio' },
+  { id: 'harmonia-web', label: 'Harmonia-Web', meta: '350+ commits · Verovio' },
   { id: 'skillhub-monorepo', label: 'SkillHub', meta: 'Next.js 16 · NestJS 11' },
   { id: 'documind-ai', label: 'DocuMind', meta: 'React 19 · MUI 9 · AI' },
   { id: 'simplequiz-fullstack', label: 'SimpleQuiz', meta: 'MERN · JWT Auth' },
@@ -93,7 +93,7 @@ function StageSkeleton({ label }) {
       }}
     >
       <CircularProgress size={24} thickness={3} />
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" color="textSecondary">
         {label}
       </Typography>
     </Stack>
@@ -145,7 +145,7 @@ function LightweightFallbackCard({ isMobileMode, onEnable3D, onOpenCaseStudy, la
               fontFamily: '"JetBrains Mono", monospace',
               fontWeight: 600,
               color: accent,
-              fontSize: '0.72rem',
+              fontSize: '0.75rem',
             }}
           >
             DA. · @NguynDucAnh
@@ -155,7 +155,7 @@ function LightweightFallbackCard({ isMobileMode, onEnable3D, onOpenCaseStudy, la
             sx={{
               fontFamily: '"JetBrains Mono", monospace',
               color: 'text.secondary',
-              fontSize: '0.68rem',
+              fontSize: '0.75rem',
             }}
           >
             HCMC · STUDIO
@@ -180,7 +180,7 @@ function LightweightFallbackCard({ isMobileMode, onEnable3D, onOpenCaseStudy, la
               fontFamily: '"JetBrains Mono", monospace',
               color: 'text.secondary',
               lineHeight: 1.65,
-              fontSize: '0.73rem',
+              fontSize: '0.75rem',
             }}
           >
             React 19 · Strict TypeScript · Next.js 16 · Verovio · WaveSurfer.js · Three.js
@@ -196,6 +196,7 @@ function LightweightFallbackCard({ isMobileMode, onEnable3D, onOpenCaseStudy, la
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 0.5,
+                  minHeight: { xs: 44, md: 0 },
                   px: 1.25,
                   py: 0.5,
                   borderRadius: 1,
@@ -203,7 +204,7 @@ function LightweightFallbackCard({ isMobileMode, onEnable3D, onOpenCaseStudy, la
                   backgroundColor: isDark ? 'rgba(59, 130, 246, 0.1)' : 'rgba(37, 99, 235, 0.06)',
                   color: accent,
                   fontFamily: '"JetBrains Mono", monospace',
-                  fontSize: '0.72rem',
+                  fontSize: '0.75rem',
                   fontWeight: 600,
                   cursor: 'pointer',
                   '&:hover': {
@@ -225,7 +226,7 @@ function LightweightFallbackCard({ isMobileMode, onEnable3D, onOpenCaseStudy, la
 
       {isMobileMode ? (
         <Stack spacing={1.25} sx={{ alignItems: 'center' }}>
-          <Typography variant="caption" color="text.secondary" sx={{ maxWidth: 300 }}>
+          <Typography variant="caption" color="textSecondary" sx={{ maxWidth: 300 }}>
             {t(UI_LABELS.scene3d.mobileNotice)}
           </Typography>
           <Button
@@ -245,7 +246,7 @@ function LightweightFallbackCard({ isMobileMode, onEnable3D, onOpenCaseStudy, la
               {t(UI_LABELS.scene3d.webglFallbackTitle)}
             </Typography>
           </Stack>
-          <Typography variant="caption" color="text.secondary" sx={{ maxWidth: 300 }}>
+          <Typography variant="caption" color="textSecondary" sx={{ maxWidth: 300 }}>
             {t(UI_LABELS.scene3d.webglFallbackBody)}
           </Typography>
         </Stack>
@@ -403,9 +404,12 @@ export default function HeroSceneStage() {
                         aria-label={proj.label}
                         aria-pressed={isSelected}
                         sx={{
+                          position: 'relative',
                           p: 0,
                           border: 'none',
                           cursor: 'pointer',
+                          // 7px dot, finger-sized hit area
+                          '&::before': { content: '""', position: 'absolute', inset: '-18px -3px' },
                           width: isSelected ? 20 : 7,
                           height: 7,
                           borderRadius: 4,
@@ -435,7 +439,7 @@ export default function HeroSceneStage() {
                 noWrap
                 sx={{
                   fontFamily: '"JetBrains Mono", monospace',
-                  fontSize: '0.73rem',
+                  fontSize: '0.75rem',
                   color: 'text.primary',
                   fontWeight: 500,
                 }}
@@ -469,6 +473,7 @@ export default function HeroSceneStage() {
                 alignItems: 'center',
                 gap: 0.45,
                 flexShrink: 0,
+                minHeight: { xs: 44, md: 0 },
                 px: 1.15,
                 py: 0.45,
                 borderRadius: 1,
@@ -480,7 +485,7 @@ export default function HeroSceneStage() {
                   : 'rgba(37, 99, 235, 0.06)',
                 color: isDark ? '#93C5FD' : '#1D4ED8',
                 fontFamily: '"JetBrains Mono", monospace',
-                fontSize: '0.71rem',
+                fontSize: '0.75rem',
                 fontWeight: 600,
                 lineHeight: 1.2,
                 cursor: 'pointer',
@@ -542,11 +547,12 @@ export default function HeroSceneStage() {
                         border: 'none',
                         background: 'transparent',
                         cursor: 'pointer',
+                        minHeight: { xs: 44, md: 0 },
                         px: 1.2,
                         py: 0.45,
                         borderRadius: 0.9,
                         fontFamily: '"JetBrains Mono", monospace',
-                        fontSize: '0.7rem',
+                        fontSize: '0.75rem',
                         fontWeight: isActive ? 600 : 500,
                         lineHeight: 1.2,
                         color: isActive

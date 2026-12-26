@@ -1,5 +1,8 @@
 import { createTheme, alpha } from '@mui/material/styles';
 
+// Same cut-off as theme.breakpoints.down('md'), needed before the theme exists
+const TOUCH_LAYOUT = '@media (max-width:899.95px)';
+
 /**
  * Architectural Ink & Cobalt Design System (Impeccable + UI/UX Pro Max)
  * - Dark default: Deep architectural ink-slate (#0B0E14) + elevated slate (#121722)
@@ -246,8 +249,10 @@ export function createAppTheme(mode = 'dark') {
             minHeight: 36,
             padding: '6px 14px',
             fontSize: '0.84rem',
+            [TOUCH_LAYOUT]: { minHeight: 44 },
           },
-          containedPrimary: {
+          // MUI 9 has no containedPrimary key; every contained button here is primary
+          contained: {
             backgroundColor: isDark ? palette.primary.dark : palette.primary.main,
             color: '#FFFFFF',
             border: '1px solid transparent',
@@ -282,6 +287,7 @@ export function createAppTheme(mode = 'dark') {
           root: {
             minWidth: 40,
             minHeight: 40,
+            [TOUCH_LAYOUT]: { minWidth: 44, minHeight: 44 },
             borderRadius: 10,
             touchAction: 'manipulation',
             transition:

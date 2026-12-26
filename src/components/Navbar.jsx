@@ -20,13 +20,14 @@ import { ArrowUpRight, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { useAppSettings } from '../context/AppSettingsContext';
 import { usePortfolioInteraction } from '../context/PortfolioInteractionContext';
 import { HERO_CONTENT, PROFILE, UI_LABELS } from '../data/portfolioData';
+import { SHORTCUT_LABEL } from '../utils/shortcutLabel';
 import { Magnetic } from './fx';
 
 const NAV_ITEMS = [
-  { id: 'about', labelKey: 'about' },
-  { id: 'skills', labelKey: 'skills' },
   { id: 'projects', labelKey: 'projects' },
+  { id: 'skills', labelKey: 'skills' },
   { id: 'experience', labelKey: 'experience' },
+  { id: 'about', labelKey: 'about' },
   { id: 'contact', labelKey: 'contact' },
 ];
 
@@ -41,12 +42,6 @@ const SPRING_PILL = {
   damping: 34,
 };
 
-function detectApplePlatform() {
-  if (typeof navigator === 'undefined') return false;
-  const platform = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || '';
-  return /mac|iphone|ipad|ipod/i.test(platform);
-}
-
 export default function Navbar({ onDownloadCv }) {
   const theme = useTheme();
   const { mode, lang, toggleTheme, setLang, t } = useAppSettings();
@@ -55,11 +50,6 @@ export default function Navbar({ onDownloadCv }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const [scrolled, setScrolled] = useState(false);
-  const [isMac, setIsMac] = useState(false);
-
-  useEffect(() => {
-    setIsMac(detectApplePlatform());
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -86,11 +76,10 @@ export default function Navbar({ onDownloadCv }) {
   const subtleSurface = isDark ? '#171E2C' : '#EEF2F8';
   const borderStrong = isDark ? 'rgba(216, 226, 245, 0.17)' : 'rgba(15, 23, 42, 0.16)';
 
-  const shortcutLabel = isMac ? '⌘K' : 'Ctrl K';
   const commandTooltip =
     lang === 'en'
-      ? `Command Palette (${shortcutLabel})`
-      : `Bảng lệnh & tìm kiếm nhanh (${shortcutLabel})`;
+      ? `Command Palette (${SHORTCUT_LABEL})`
+      : `Bảng lệnh & tìm kiếm nhanh (${SHORTCUT_LABEL})`;
 
   return (
     <>
@@ -122,7 +111,7 @@ export default function Navbar({ onDownloadCv }) {
               minHeight: 68,
               height: 68,
               justifyContent: 'space-between',
-              gap: 2,
+              gap: { xs: 1, sm: 2 },
             }}
           >
             {/* Editorial Wordmark */}
@@ -134,7 +123,7 @@ export default function Navbar({ onDownloadCv }) {
                 alignItems: 'center',
                 textDecoration: 'none',
                 color: 'text.primary',
-                py: 0.5,
+                minHeight: 44,
                 flexShrink: 0,
                 borderRadius: 1,
                 '&:focus-visible': {
@@ -239,13 +228,12 @@ export default function Navbar({ onDownloadCv }) {
                   onClick={openCommandPalette}
                   aria-label={commandTooltip}
                   sx={{
-                    display: 'inline-flex',
+                    display: { xs: 'none', sm: 'inline-flex' },
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: 0.85,
-                    height: 36,
-                    minWidth: { xs: 36, sm: 'auto' },
-                    px: { xs: 0, sm: 1.2 },
+                    height: { xs: 44, md: 36 },
+                    px: 1.2,
                     borderRadius: '10px',
                     border: `1px solid ${theme.palette.divider}`,
                     backgroundColor: subtleSurface,
@@ -271,16 +259,16 @@ export default function Navbar({ onDownloadCv }) {
                   <Box
                     component="kbd"
                     sx={{
-                      display: { xs: 'none', sm: 'inline-flex' },
+                      display: 'inline-flex',
                       alignItems: 'center',
                       fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
-                      fontSize: '0.7rem',
+                      fontSize: '0.75rem',
                       fontWeight: 500,
                       letterSpacing: '0.02em',
                       color: 'inherit',
                     }}
                   >
-                    {shortcutLabel}
+                    {SHORTCUT_LABEL}
                   </Box>
                 </Box>
               </Tooltip>
@@ -293,7 +281,7 @@ export default function Navbar({ onDownloadCv }) {
                   sx={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    p: '3px',
+                    p: { xs: 0, md: '3px' },
                     borderRadius: '10px',
                     border: `1px solid ${theme.palette.divider}`,
                     backgroundColor: subtleSurface,
@@ -318,14 +306,14 @@ export default function Navbar({ onDownloadCv }) {
                           display: 'inline-flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          minWidth: 32,
-                          height: 28,
+                          minWidth: { xs: 44, md: 32 },
+                          height: { xs: 44, md: 28 },
                           px: 0.9,
                           border: 'none',
                           borderRadius: '7px',
                           cursor: 'pointer',
                           fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, monospace',
-                          fontSize: '0.72rem',
+                          fontSize: '0.75rem',
                           fontWeight: selected ? 600 : 500,
                           letterSpacing: '0.03em',
                           color: selected ? 'text.primary' : 'text.secondary',
@@ -374,8 +362,9 @@ export default function Navbar({ onDownloadCv }) {
                     isDark ? t(UI_LABELS.themeToggle.toLight) : t(UI_LABELS.themeToggle.toDark)
                   }
                   sx={{
-                    width: 36,
-                    height: 36,
+                    display: { xs: 'none', sm: 'inline-flex' },
+                    width: { xs: 44, md: 36 },
+                    height: { xs: 44, md: 36 },
                     minWidth: 36,
                     minHeight: 36,
                     color: 'text.secondary',
@@ -432,30 +421,32 @@ export default function Navbar({ onDownloadCv }) {
               </Tooltip>
 
               {/* Quiet Editorial CV CTA */}
-              <Box sx={{ display: { xs: 'none', lg: 'inline-flex' } }}>
-                <Magnetic strength={0.14}>
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    onClick={onDownloadCv}
-                    className="editorial-trigger"
-                    endIcon={<ArrowUpRight size={14} className="editorial-arrow" aria-hidden="true" />}
-                    sx={{
-                      minHeight: 36,
-                      px: 1.75,
-                      fontSize: '0.84rem',
-                      color: 'text.primary',
-                      borderColor: theme.palette.divider,
-                      '&:hover': {
-                        borderColor: borderStrong,
-                        backgroundColor: subtleSurface,
-                      },
-                    }}
-                  >
-                    CV
-                  </Button>
-                </Magnetic>
-              </Box>
+              {onDownloadCv && (
+                <Box sx={{ display: { xs: 'none', lg: 'inline-flex' } }}>
+                  <Magnetic strength={0.14}>
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      onClick={onDownloadCv}
+                      className="editorial-trigger"
+                      endIcon={<ArrowUpRight size={14} className="editorial-arrow" aria-hidden="true" />}
+                      sx={{
+                        minHeight: 36,
+                        px: 1.75,
+                        fontSize: '0.84rem',
+                        color: 'text.primary',
+                        borderColor: theme.palette.divider,
+                        '&:hover': {
+                          borderColor: borderStrong,
+                          backgroundColor: subtleSurface,
+                        },
+                      }}
+                    >
+                      CV
+                    </Button>
+                  </Magnetic>
+                </Box>
+              )}
 
               {/* Mobile Menu Trigger */}
               <IconButton
@@ -465,10 +456,8 @@ export default function Navbar({ onDownloadCv }) {
                   display: { xs: 'inline-flex', md: 'none' },
                   color: 'text.primary',
                   border: `1px solid ${theme.palette.divider}`,
-                  width: 38,
-                  height: 38,
-                  minWidth: 38,
-                  minHeight: 38,
+                  width: 44,
+                  height: 44,
                 }}
               >
                 <Menu size={18} aria-hidden="true" />
@@ -528,7 +517,7 @@ export default function Navbar({ onDownloadCv }) {
           }}
           sx={{
             justifyContent: 'space-between',
-            mb: 2,
+            mb: 1,
             px: 1.5,
             color: 'text.secondary',
             borderColor: theme.palette.divider,
@@ -538,16 +527,26 @@ export default function Navbar({ onDownloadCv }) {
           <Box component="span" sx={{ flex: 1, textAlign: 'left', fontSize: '0.84rem' }}>
             {lang === 'en' ? 'Quick Search...' : 'Tìm kiếm nhanh...'}
           </Box>
-          <Box
-            component="kbd"
-            sx={{
-              fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
-              fontSize: '0.68rem',
-              color: 'text.secondary',
-            }}
-          >
-            {shortcutLabel}
-          </Box>
+        </Button>
+
+        <Button
+          fullWidth
+          variant="outlined"
+          size="small"
+          startIcon={
+            isDark ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />
+          }
+          onClick={toggleTheme}
+          sx={{
+            display: { sm: 'none' },
+            justifyContent: 'flex-start',
+            mb: 2,
+            px: 1.5,
+            color: 'text.secondary',
+            borderColor: theme.palette.divider,
+          }}
+        >
+          {isDark ? t(UI_LABELS.themeToggle.toLight) : t(UI_LABELS.themeToggle.toDark)}
         </Button>
 
         <Divider sx={{ mb: 2 }} />
@@ -590,19 +589,23 @@ export default function Navbar({ onDownloadCv }) {
           })}
         </List>
 
-        <Divider sx={{ my: 2.5 }} />
+        {onDownloadCv && (
+          <>
+            <Divider sx={{ my: 2.5 }} />
 
-        <Button
-          fullWidth
-          variant="contained"
-          endIcon={<ArrowUpRight size={16} aria-hidden="true" />}
-          onClick={() => {
-            setDrawerOpen(false);
-            onDownloadCv();
-          }}
-        >
-          {t(HERO_CONTENT.ctaCv)}
-        </Button>
+            <Button
+              fullWidth
+              variant="contained"
+              endIcon={<ArrowUpRight size={16} aria-hidden="true" />}
+              onClick={() => {
+                setDrawerOpen(false);
+                onDownloadCv();
+              }}
+            >
+              {t(HERO_CONTENT.ctaCv)}
+            </Button>
+          </>
+        )}
       </Drawer>
     </>
   );

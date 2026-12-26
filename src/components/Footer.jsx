@@ -13,6 +13,7 @@ import { GitHubIcon } from './BrandIcons';
 import { useAppSettings } from '../context/AppSettingsContext';
 import { usePortfolioInteraction } from '../context/PortfolioInteractionContext';
 import { PROFILE, SITE_CONFIG, UI_LABELS } from '../data/portfolioData';
+import { SHORTCUT_LABEL } from '../utils/shortcutLabel';
 
 const FOOTER_SOCIAL_ICONS = {
   github: GitHubIcon,
@@ -66,12 +67,12 @@ export default function Footer() {
           >
             {/* Left: Copyright, Tech Stack & 3D Credit */}
             <Box>
-              <Typography variant="body2" color="text.primary" sx={{ fontWeight: 600 }}>
+              <Typography variant="body2" color="textPrimary" sx={{ fontWeight: 600 }}>
                 &copy; {year} {t(PROFILE.fullName)}
               </Typography>
               <Typography
                 variant="caption"
-                color="text.secondary"
+                color="textSecondary"
                 sx={{ display: 'block', mt: 0.5 }}
               >
                 {t(UI_LABELS.footer.builtWith)}
@@ -116,7 +117,7 @@ export default function Footer() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 1,
-                  minHeight: 40,
+                  minHeight: { xs: 44, md: 40 },
                   px: 1.5,
                   borderRadius: '8px',
                   border: `1px solid ${theme.palette.divider}`,
@@ -142,18 +143,19 @@ export default function Footer() {
                 <Box
                   component="kbd"
                   sx={{
+                    display: { xs: 'none', md: 'inline' },
                     px: 0.75,
                     py: 0.15,
                     borderRadius: '5px',
                     fontFamily: '"JetBrains Mono", ui-monospace, monospace',
-                    fontSize: '0.7rem',
+                    fontSize: '0.75rem',
                     fontWeight: 600,
                     color: accentColor,
                     backgroundColor: theme.palette.background.paper,
                     border: `1px solid ${theme.palette.divider}`,
                   }}
                 >
-                  ⌘K
+                  {SHORTCUT_LABEL}
                 </Box>
               </Box>
 
@@ -170,8 +172,8 @@ export default function Footer() {
                         rel={isExternal ? 'noopener noreferrer' : undefined}
                         aria-label={social.label}
                         sx={{
-                          width: 40,
-                          height: 40,
+                          width: { xs: 44, md: 40 },
+                          height: { xs: 44, md: 40 },
                           border: `1px solid ${theme.palette.divider}`,
                           color: 'text.secondary',
                           '&:hover': {
@@ -195,7 +197,7 @@ export default function Footer() {
                 aria-label={t(UI_LABELS.footer.backToTop)}
                 endIcon={<ArrowUp size={15} aria-hidden="true" className="back-to-top-arrow" />}
                 sx={{
-                  minHeight: 40,
+                  minHeight: { xs: 44, md: 40 },
                   px: 2,
                   fontSize: '0.82rem',
                   color: 'text.secondary',

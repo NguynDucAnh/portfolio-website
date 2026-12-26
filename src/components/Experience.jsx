@@ -43,7 +43,7 @@ export default function Experience() {
       id="experience"
       component="section"
       sx={{
-        py: { xs: 9, md: 13 },
+        py: { xs: 7, md: 13 },
         borderTop: `1px solid ${theme.palette.divider}`,
       }}
     >
@@ -97,11 +97,11 @@ export default function Experience() {
                           {t(item.period)}
                         </Typography>
 
-                        <Typography variant="body2" color="text.primary" sx={{ fontWeight: 600 }}>
+                        <Typography variant="body2" color="textPrimary" sx={{ fontWeight: 600 }}>
                           {t(item.organization)}
                         </Typography>
 
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography variant="caption" color="textSecondary">
                           {getEntryLabel(item, idx)}
                         </Typography>
                       </Stack>
@@ -110,11 +110,11 @@ export default function Experience() {
                     {/* Right: Role Title, Concise Impact Summary & Restrained Tech Tags */}
                     <Grid size={{ xs: 12, md: 8 }}>
                       <Stack spacing={1.5}>
-                        <Typography variant="h5" component="h3" color="text.primary">
+                        <Typography variant="h5" component="h3" color="textPrimary">
                           {t(item.title)}
                         </Typography>
 
-                        <Typography variant="body2" color="text.secondary" sx={{ maxWidth: '64ch' }}>
+                        <Typography variant="body2" color="textSecondary" sx={{ maxWidth: '64ch' }}>
                           {t(item.description)}
                         </Typography>
 
@@ -127,7 +127,7 @@ export default function Experience() {
                                 py: 0.4,
                                 borderRadius: '6px',
                                 fontFamily: '"JetBrains Mono", ui-monospace, monospace',
-                                fontSize: '0.73rem',
+                                fontSize: '0.75rem',
                                 whiteSpace: 'nowrap',
                                 color: 'text.secondary',
                                 backgroundColor: subtleSurface,

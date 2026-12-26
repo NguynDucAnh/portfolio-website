@@ -27,6 +27,7 @@ import { GitHubIcon } from './BrandIcons';
 import { useAppSettings } from '../context/AppSettingsContext';
 import { usePortfolioInteraction } from '../context/PortfolioInteractionContext';
 import { PROJECTS_CONTENT } from '../data/portfolioData';
+import ProjectMicroDemo from './ProjectMicroDemo';
 
 const DRAWER_COPY = {
   prevProject: { en: 'Previous project (←)', vi: 'Dự án trước (←)' },
@@ -228,7 +229,13 @@ export default function ProjectDrawer() {
                 size="small"
                 onClick={() => handleNavigate(-1)}
                 aria-label={t(DRAWER_COPY.prevProject)}
-                sx={{ width: 28, height: 28, minWidth: 28, minHeight: 28, borderRadius: '7px' }}
+                sx={{
+                  width: { xs: 44, md: 28 },
+                  height: { xs: 44, md: 28 },
+                  minWidth: 28,
+                  minHeight: 28,
+                  borderRadius: '7px',
+                }}
               >
                 <ChevronLeft size={16} aria-hidden="true" />
               </IconButton>
@@ -237,7 +244,7 @@ export default function ProjectDrawer() {
               variant="caption"
               sx={{
                 px: 0.75,
-                fontSize: '0.73rem',
+                fontSize: '0.75rem',
                 fontWeight: 600,
                 color: 'text.secondary',
                 fontVariantNumeric: 'tabular-nums',
@@ -251,7 +258,13 @@ export default function ProjectDrawer() {
                 size="small"
                 onClick={() => handleNavigate(1)}
                 aria-label={t(DRAWER_COPY.nextProject)}
-                sx={{ width: 28, height: 28, minWidth: 28, minHeight: 28, borderRadius: '7px' }}
+                sx={{
+                  width: { xs: 44, md: 28 },
+                  height: { xs: 44, md: 28 },
+                  minWidth: 28,
+                  minHeight: 28,
+                  borderRadius: '7px',
+                }}
               >
                 <ChevronRight size={16} aria-hidden="true" />
               </IconButton>
@@ -273,7 +286,7 @@ export default function ProjectDrawer() {
               variant="caption"
               noWrap
               sx={{
-                fontSize: '0.74rem',
+                fontSize: '0.75rem',
                 color: 'text.secondary',
                 maxWidth: 260,
               }}
@@ -294,7 +307,7 @@ export default function ProjectDrawer() {
               px: 0.75,
               borderRadius: '6px',
               fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
-              fontSize: '0.67rem',
+              fontSize: '0.75rem',
               color: 'text.secondary',
               border: `1px solid ${theme.palette.divider}`,
               backgroundColor: subtleSurface,
@@ -307,8 +320,8 @@ export default function ProjectDrawer() {
               onClick={closeProjectDrawer}
               aria-label={t(DRAWER_COPY.closeDrawer)}
               sx={{
-                width: 34,
-                height: 34,
+                width: { xs: 44, md: 34 },
+                height: { xs: 44, md: 34 },
                 minWidth: 34,
                 minHeight: 34,
                 border: `1px solid ${theme.palette.divider}`,
@@ -348,6 +361,7 @@ export default function ProjectDrawer() {
                 <Stack
                   direction="row"
                   spacing={1}
+                  useFlexGap
                   sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 0.75 }}
                 >
                   <Box
@@ -380,7 +394,7 @@ export default function ProjectDrawer() {
                     <Typography
                       variant="caption"
                       sx={{
-                        fontSize: '0.72rem',
+                        fontSize: '0.75rem',
                         fontWeight: 600,
                         color: isDark ? theme.palette.primary.light : theme.palette.primary.main,
                       }}
@@ -398,7 +412,7 @@ export default function ProjectDrawer() {
                       border: `1px solid ${theme.palette.divider}`,
                       backgroundColor: subtleSurface,
                       color: 'text.secondary',
-                      fontSize: '0.72rem',
+                      fontSize: '0.75rem',
                     }}
                   >
                     {t(project.stats)}
@@ -439,7 +453,7 @@ export default function ProjectDrawer() {
                   }}
                 >
                   <GitBranch size={13} color={accentColor} aria-hidden="true" />
-                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.74rem' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.75rem' }}>
                     {project.repoFullName}
                   </Typography>
                 </Stack>
@@ -461,7 +475,7 @@ export default function ProjectDrawer() {
                       <Briefcase size={13} color={accentColor} aria-hidden="true" />
                       <Typography
                         variant="overline"
-                        sx={{ fontSize: '0.67rem', color: 'text.secondary' }}
+                        sx={{ fontSize: '0.75rem', color: 'text.secondary' }}
                       >
                         {t(PROJECTS_CONTENT.labels.role)}
                       </Typography>
@@ -486,7 +500,7 @@ export default function ProjectDrawer() {
                       <Calendar size={13} color={accentColor} aria-hidden="true" />
                       <Typography
                         variant="overline"
-                        sx={{ fontSize: '0.67rem', color: 'text.secondary' }}
+                        sx={{ fontSize: '0.75rem', color: 'text.secondary' }}
                       >
                         {t(DRAWER_COPY.yearAndScope)}
                       </Typography>
@@ -519,7 +533,7 @@ export default function ProjectDrawer() {
                   variant="overline"
                   sx={{
                     display: 'block',
-                    fontSize: '0.7rem',
+                    fontSize: '0.75rem',
                     color: accentColor,
                     mb: 0.75,
                   }}
@@ -534,13 +548,15 @@ export default function ProjectDrawer() {
                 </Typography>
               </Box>
 
+              <ProjectMicroDemo projectId={project.id} />
+
               {/* Technical Highlights — Staggered Framer Motion List */}
               <Box>
                 <Stack direction="row" spacing={0.85} sx={{ alignItems: 'center', mb: 1.5 }}>
                   <Sparkles size={14} color={accentColor} aria-hidden="true" />
                   <Typography
                     variant="overline"
-                    sx={{ fontSize: '0.72rem', color: 'text.secondary' }}
+                    sx={{ fontSize: '0.75rem', color: 'text.secondary' }}
                   >
                     {t(PROJECTS_CONTENT.labels.highlights)}
                   </Typography>
@@ -573,7 +589,7 @@ export default function ProjectDrawer() {
                             px: 0.75,
                             py: 0.2,
                             borderRadius: '6px',
-                            fontSize: '0.7rem',
+                            fontSize: '0.75rem',
                             fontWeight: 600,
                             color: accentColor,
                             backgroundColor: alpha(
@@ -618,12 +634,12 @@ export default function ProjectDrawer() {
                     <Layers size={14} color={accentColor} aria-hidden="true" />
                     <Typography
                       variant="overline"
-                      sx={{ fontSize: '0.72rem', color: 'text.secondary' }}
+                      sx={{ fontSize: '0.75rem', color: 'text.secondary' }}
                     >
                       {t(DRAWER_COPY.techStack)}
                     </Typography>
                   </Stack>
-                  <Typography variant="caption" sx={{ fontSize: '0.71rem', color: 'text.secondary' }}>
+                  <Typography variant="caption" sx={{ fontSize: '0.75rem', color: 'text.secondary' }}>
                     {t(DRAWER_COPY.techFilterHint)}
                   </Typography>
                 </Stack>
@@ -644,7 +660,7 @@ export default function ProjectDrawer() {
                         onClick={() => handleTechClick(tech)}
                         aria-pressed={isMatched}
                         sx={{
-                          height: 30,
+                          height: { xs: 44, md: 30 },
                           fontSize: '0.76rem',
                           borderColor: isMatched ? accentColor : theme.palette.divider,
                           backgroundColor: isMatched

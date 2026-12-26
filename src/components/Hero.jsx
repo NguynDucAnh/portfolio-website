@@ -13,6 +13,7 @@ import { useAppSettings } from '../context/AppSettingsContext';
 import { usePortfolioInteraction } from '../context/PortfolioInteractionContext';
 import { HERO_CONTENT, PROFILE } from '../data/portfolioData';
 import HeroSceneStage from './three/HeroSceneStage';
+import { SHORTCUT_LABEL } from '../utils/shortcutLabel';
 import { LiveClock, Magnetic, SplitTextReveal } from './fx';
 
 const SOCIAL_ICONS = {
@@ -139,6 +140,7 @@ export default function Hero({ onDownloadCv }) {
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: 0.75,
+                        minHeight: { xs: 44, md: 0 },
                         fontSize: '0.85rem',
                         fontWeight: 500,
                         color: accentColor,
@@ -227,19 +229,21 @@ export default function Hero({ onDownloadCv }) {
                       </Button>
                     </Magnetic>
 
-                    <Button
-                      variant="outlined"
-                      size="large"
-                      onClick={onDownloadCv}
-                      startIcon={<Download size={16} aria-hidden="true" />}
-                      sx={{
-                        whiteSpace: 'nowrap',
-                        px: 2.75,
-                        width: { xs: '100%', sm: 'auto' },
-                      }}
-                    >
-                      {t(HERO_CONTENT.ctaCv)}
-                    </Button>
+                    {onDownloadCv && (
+                      <Button
+                        variant="outlined"
+                        size="large"
+                        onClick={onDownloadCv}
+                        startIcon={<Download size={16} aria-hidden="true" />}
+                        sx={{
+                          whiteSpace: 'nowrap',
+                          px: 2.75,
+                          width: { xs: '100%', sm: 'auto' },
+                        }}
+                      >
+                        {t(HERO_CONTENT.ctaCv)}
+                      </Button>
+                    )}
                   </Stack>
 
                   <Stack
@@ -267,6 +271,7 @@ export default function Hero({ onDownloadCv }) {
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: 0.85,
+                            minHeight: { xs: 44, md: 0 },
                             fontSize: '0.88rem',
                             fontWeight: 500,
                             color: 'text.secondary',
@@ -312,7 +317,7 @@ export default function Hero({ onDownloadCv }) {
                           : 'Open quick command palette'
                       }
                       sx={{
-                        display: 'inline-flex',
+                        display: { xs: 'none', md: 'inline-flex' },
                         alignItems: 'center',
                         gap: 0.75,
                         p: 0,
@@ -354,14 +359,14 @@ export default function Hero({ onDownloadCv }) {
                             : 'rgba(15, 23, 42, 0.04)',
                           fontFamily:
                             '"JetBrains Mono", ui-monospace, SFMono-Regular, monospace',
-                          fontSize: '0.73rem',
+                          fontSize: '0.75rem',
                           fontWeight: 600,
                           lineHeight: 1.35,
                           color: 'text.primary',
                           transition: 'border-color 180ms ease, color 180ms ease',
                         }}
                       >
-                        ⌘K
+                        {SHORTCUT_LABEL}
                       </Box>
                       <span>{lang === 'vi' ? 'để điều hướng nhanh' : 'to jump anywhere'}</span>
                     </Box>
