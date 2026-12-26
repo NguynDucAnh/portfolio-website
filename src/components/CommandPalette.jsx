@@ -35,10 +35,10 @@ import {
 } from '../data/portfolioData';
 
 const SECTION_ITEMS = [
-  { id: 'about', index: '01', labelKey: 'about' },
+  { id: 'projects', index: '01', labelKey: 'projects' },
   { id: 'skills', index: '02', labelKey: 'skills' },
-  { id: 'projects', index: '03', labelKey: 'projects' },
-  { id: 'experience', index: '04', labelKey: 'experience' },
+  { id: 'experience', index: '03', labelKey: 'experience' },
+  { id: 'about', index: '04', labelKey: 'about' },
   { id: 'contact', index: '05', labelKey: 'contact' },
 ];
 
@@ -164,7 +164,7 @@ function KeyCap({ children, active = false }) {
         px: 0.65,
         borderRadius: '5px',
         fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
-        fontSize: '0.67rem',
+        fontSize: '0.75rem',
         fontWeight: 500,
         lineHeight: 1,
         color: active ? accentColor : 'text.secondary',
@@ -330,7 +330,7 @@ export default function CommandPalette({ onDownloadCv, onNotify }) {
         keywords: `copy email mail contact gmail ${PROFILE.email} sao chep lien he`,
         onSelect: handleCopyEmail,
       },
-      {
+      onDownloadCv && {
         id: 'action-download-cv',
         group: 'actions',
         title: t(HERO_CONTENT.ctaCv),
@@ -340,7 +340,7 @@ export default function CommandPalette({ onDownloadCv, onNotify }) {
         keywords: 'download cv resume pdf curriculum vitae tai cv ho so',
         onSelect: () => {
           closeCommandPalette();
-          onDownloadCv?.();
+          onDownloadCv();
         },
       },
       {
@@ -373,7 +373,7 @@ export default function CommandPalette({ onDownloadCv, onNotify }) {
           window.open(url, '_blank', 'noopener,noreferrer');
         },
       },
-    ];
+    ].filter(Boolean);
 
     const sectionEntries = SECTION_ITEMS.map((section) => ({
       id: `section-${section.id}`,
@@ -696,7 +696,7 @@ export default function CommandPalette({ onDownloadCv, onNotify }) {
                     display: 'block',
                     px: 1.25,
                     pb: 0.6,
-                    fontSize: '0.68rem',
+                    fontSize: '0.75rem',
                     fontWeight: 600,
                     letterSpacing: '0.09em',
                     color: 'text.secondary',
@@ -831,7 +831,7 @@ export default function CommandPalette({ onDownloadCv, onNotify }) {
                               noWrap
                               sx={{
                                 display: 'block',
-                                fontSize: '0.72rem',
+                                fontSize: '0.75rem',
                                 color: 'text.secondary',
                                 lineHeight: 1.35,
                               }}
@@ -858,7 +858,7 @@ export default function CommandPalette({ onDownloadCv, onNotify }) {
                               px: 0.8,
                               py: 0.25,
                               borderRadius: '6px',
-                              fontSize: '0.69rem',
+                              fontSize: '0.75rem',
                               color: isActive ? accentColor : 'text.secondary',
                               backgroundColor: isActive
                                 ? alpha(theme.palette.primary.main, isDark ? 0.16 : 0.09)
@@ -906,19 +906,19 @@ export default function CommandPalette({ onDownloadCv, onNotify }) {
         <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
           <Stack direction="row" spacing={0.6} sx={{ alignItems: 'center' }}>
             <KeyCap>↑↓</KeyCap>
-            <Typography variant="caption" sx={{ fontSize: '0.71rem', color: 'text.secondary' }}>
+            <Typography variant="caption" sx={{ fontSize: '0.75rem', color: 'text.secondary' }}>
               {t(PALETTE_COPY.footer.navigate)}
             </Typography>
           </Stack>
           <Stack direction="row" spacing={0.6} sx={{ alignItems: 'center' }}>
             <KeyCap>↵</KeyCap>
-            <Typography variant="caption" sx={{ fontSize: '0.71rem', color: 'text.secondary' }}>
+            <Typography variant="caption" sx={{ fontSize: '0.75rem', color: 'text.secondary' }}>
               {t(PALETTE_COPY.footer.select)}
             </Typography>
           </Stack>
           <Stack direction="row" spacing={0.6} sx={{ alignItems: 'center' }}>
             <KeyCap>esc</KeyCap>
-            <Typography variant="caption" sx={{ fontSize: '0.71rem', color: 'text.secondary' }}>
+            <Typography variant="caption" sx={{ fontSize: '0.75rem', color: 'text.secondary' }}>
               {t(PALETTE_COPY.footer.close)}
             </Typography>
           </Stack>
@@ -927,7 +927,7 @@ export default function CommandPalette({ onDownloadCv, onNotify }) {
         <Typography
           variant="caption"
           sx={{
-            fontSize: '0.71rem',
+            fontSize: '0.75rem',
             color: 'text.secondary',
             fontVariantNumeric: 'tabular-nums',
           }}

@@ -80,7 +80,7 @@ export function LiveClock({ showSeconds = true, showTimezone = true, label = 'HC
         variant="caption"
         sx={{
           fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
-          fontSize: '0.74rem',
+          fontSize: '0.75rem',
           fontWeight: 500,
           fontVariantNumeric: 'tabular-nums',
           letterSpacing: '0.02em',

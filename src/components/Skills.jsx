@@ -128,8 +128,8 @@ export default function Skills() {
 
   const helperCaption =
     lang === 'vi'
-      ? 'Nhấn vào bất kỳ công nghệ nào để lọc các dự án tương ứng bên dưới.'
-      : 'Click any technology to filter matching projects below.';
+      ? 'Nhấn vào một công nghệ để xem các dự án có dùng nó.'
+      : 'Click a technology to see the projects that use it.';
 
   const matchCounts = useMemo(() => {
     const counts = {};
@@ -148,7 +148,7 @@ export default function Skills() {
       id="skills"
       component="section"
       sx={{
-        py: { xs: 9, md: 13 },
+        py: { xs: 7, md: 13 },
         borderTop: `1px solid ${theme.palette.divider}`,
       }}
     >
@@ -212,7 +212,7 @@ export default function Skills() {
                     }}
                   >
                     {/* Group Header: Icon + Title + 1-line Description */}
-                    <Stack direction="row" spacing={1.75} sx={{ alignItems: 'flex-start' }}>
+                    <Stack direction="row" spacing={1.75} sx={{ alignItems: { xs: 'center', sm: 'flex-start' } }}>
                       <Box
                         aria-hidden="true"
                         sx={{
@@ -232,13 +232,13 @@ export default function Skills() {
                       </Box>
 
                       <Box>
-                        <Typography variant="h6" component="h3" color="text.primary">
+                        <Typography variant="h6" component="h3" color="textPrimary">
                           {t(group.title)}
                         </Typography>
                         <Typography
                           variant="body2"
-                          color="text.secondary"
-                          sx={{ mt: 0.5, maxWidth: '44ch' }}
+                          color="textSecondary"
+                          sx={{ display: { xs: 'none', sm: 'block' }, mt: 0.5, maxWidth: '44ch' }}
                         >
                           {t(group.description)}
                         </Typography>
@@ -275,6 +275,7 @@ export default function Skills() {
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: 0.75,
+                                minHeight: { xs: 44, md: 0 },
                                 px: 1.5,
                                 py: 0.7,
                                 borderRadius: '7px',
@@ -322,7 +323,7 @@ export default function Skills() {
                                   className="tabular-nums"
                                   sx={{
                                     fontFamily: '"JetBrains Mono", ui-monospace, monospace',
-                                    fontSize: '0.7rem',
+                                    fontSize: '0.75rem',
                                     fontWeight: 600,
                                     color: isActive
                                       ? isDark

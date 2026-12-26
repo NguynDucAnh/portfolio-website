@@ -14,6 +14,7 @@ export const SITE_CONFIG = {
   /**
    * Place your CV PDF inside `public/cv/` (e.g. `public/cv/Nguyen-Duc-Anh-Frontend-CV.pdf`)
    * and set `hasCvFile: true`, or point `cvUrl` to an external link.
+   * CV buttons stay hidden while `hasCvFile` is false.
    */
   cvUrl: '/cv/Nguyen-Duc-Anh-Frontend-CV.pdf',
   hasCvFile: false,
@@ -93,10 +94,6 @@ export const HERO_CONTENT = {
     en: 'Get in Touch',
     vi: 'Liên hệ ngay',
   },
-  cvComingSoonToast: {
-    en: 'CV PDF is being updated — feel free to reach out directly via email!',
-    vi: 'Bản CV PDF đang được cập nhật — bạn có thể liên hệ trực tiếp qua email nhé!',
-  },
   metrics: [
     {
       value: 'React · TS',
@@ -114,7 +111,7 @@ export const HERO_CONTENT = {
 };
 
 export const ABOUT_CONTENT = {
-  sectionIndex: '01',
+  sectionIndex: '04',
   title: {
     en: 'About Me',
     vi: 'Giới thiệu',
@@ -243,7 +240,7 @@ export const SKILLS_CONTENT = {
 };
 
 export const PROJECTS_CONTENT = {
-  sectionIndex: '03',
+  sectionIndex: '01',
   title: {
     en: 'Selected Projects',
     vi: 'Dự án tiêu biểu',
@@ -274,9 +271,13 @@ export const PROJECTS_CONTENT = {
       year: '2026',
       accent: '#2563EB',
       repoFullName: 'Harmonia-FA26SE066-GFA143/Harmonia-Web',
+      summary: {
+        en: 'Priests and choir directors prepare each Mass together: song lists, rehearsals and service assignments.',
+        vi: 'Cha xứ và Ca trưởng cùng chuẩn bị Thánh lễ: duyệt bài hát, lên lịch tập và phân công phục vụ.',
+      },
       stats: {
-        en: '349 commits · 220 PRs · Live on Vercel',
-        vi: '349 commits · 220 PRs · Đang chạy trên Vercel',
+        en: '350+ commits · 220+ PRs · Live on Vercel',
+        vi: '350+ commits · 220+ PRs · Đang chạy trên Vercel',
       },
       title: {
         en: 'Harmonia — Parish Choir & Liturgical Music Platform',
@@ -296,22 +297,22 @@ export const PROJECTS_CONTENT = {
       },
       highlights: {
         en: [
-          'Sole web frontend author (349 commits, 220 PRs, 3.4 MB strict TypeScript) delivering 3 dedicated role workspaces (/director, /priest, /admin), URL-synced sheet-music library, and Recharts analytics.',
+          'Sole web frontend author (350+ commits, 220+ PRs, 3.6 MB strict TypeScript) delivering 3 dedicated role workspaces (/director, /priest, /admin), URL-synced sheet-music library, and Recharts analytics.',
           'Built an interactive Practice Room integrating Verovio (live MusicXML note highlighting & auto-scroll), WaveSurfer.js audio waveforms, synced lyrics, MIDI speed control (0.75×–1.15×), and rehearsal recording.',
-          'Wired TanStack Query 5, React Router 8, Ant Design 6, and @microsoft/signalr real-time to-do drawers, backed by Vitest unit tests, Playwright E2E tests, and Vercel CSP security headers.',
+          'Wired TanStack Query 5, React Router 8, Ant Design 6, and @microsoft/signalr real-time to-do drawers, backed by 140+ Vitest test files, a Playwright E2E test for the practice score viewer, and security headers on Vercel.',
         ],
         vi: [
-          'Phụ trách chính toàn bộ Web Frontend (349 commits, 220 PRs, 3.4 MB TypeScript strict) với 3 không gian vai trò (/director, /priest, /admin), kho bài hát đồng bộ URL và báo cáo biểu đồ Recharts.',
+          'Phụ trách chính toàn bộ Web Frontend (350+ commits, 220+ PRs, 3.6 MB TypeScript strict) với 3 không gian vai trò (/director, /priest, /admin), kho bài hát đồng bộ URL và báo cáo biểu đồ Recharts.',
           'Xây dựng Phòng luyện tập tích hợp Verovio (tô sáng nốt đang hát & tự cuộn trang), sóng âm WaveSurfer.js, lời chạy theo nhạc, chỉnh tốc độ MIDI/audio (0,75×–1,15×) và thu âm buổi tập.',
-          'Triển khai TanStack Query 5, React Router 8, Ant Design 6 và thông báo tức thì @microsoft/signalr, kiểm chứng bằng Vitest, Playwright E2E và cấu hình bảo mật CSP trên Vercel.',
+          'Triển khai TanStack Query 5, React Router 8, Ant Design 6 và thông báo tức thì @microsoft/signalr, kiểm chứng bằng hơn 140 file test Vitest, một bài test E2E Playwright cho trình xem bản nhạc và các header bảo mật trên Vercel.',
         ],
       },
       techStack: [
         'React 19',
         'TypeScript',
-        'Ant Design 6',
         'TanStack Query 5',
         'SignalR',
+        'Ant Design 6',
         'Verovio & WaveSurfer.js',
         'Playwright & Vitest',
       ],
@@ -325,6 +326,10 @@ export const PROJECTS_CONTENT = {
       year: '2026',
       accent: '#3B82F6',
       repoFullName: 'memora-alpha/skillhub',
+      summary: {
+        en: 'People teach and learn skills from each other and trade study materials, paying with in-app credits.',
+        vi: 'Mọi người dạy và học kỹ năng từ nhau, mua bán học liệu và thanh toán bằng Credit trong ứng dụng.',
+      },
       stats: {
         en: '121 commits · 18 PRs · Monorepo',
         vi: '121 commits · 18 PRs · Monorepo',
@@ -349,12 +354,12 @@ export const PROJECTS_CONTENT = {
         en: [
           'Redesigned both the user-facing web experience (PR #115) and Admin/Staff operational portals (PR #117) in the Next.js 16 + React 19 + TanStack Query workspace to match SRS 1.7 workflows.',
           'Implemented configurable, versioned credit fee policies with draft-locking safeguards (PR #123, #140) spanning the Next.js UI and NestJS credit service.',
-          'Hardened study-material buyer/review flows, SQL query aliasing, and learning-path scheduling validation across PostgreSQL (Prisma), MongoDB (Mongoose), and Redis/BullMQ.',
+          'Hardened study-material purchase and review flows (PR #104, #106) and learning-path scheduling validation (PR #64) in the NestJS + Prisma/PostgreSQL API.',
         ],
         vi: [
           'Thiết kế lại toàn diện giao diện người dùng cuối (PR #115) và cổng quản trị Admin/Staff (PR #117) trong workspace Next.js 16 + React 19 + TanStack Query theo đặc tả SRS 1.7.',
           'Xây dựng tính năng cấu hình chính sách phí tín chỉ theo phiên bản kèm cơ chế khóa bản nháp (PR #123, #140) xuyên suốt frontend Next.js và dịch vụ NestJS.',
-          'Gia cố luồng mua & đánh giá học liệu, kiểm tra ràng buộc lịch học và truy vấn SQL trên kiến trúc PostgreSQL (Prisma), MongoDB (Mongoose) và Redis/BullMQ.',
+          'Gia cố luồng mua & đánh giá học liệu (PR #104, #106) và kiểm tra ràng buộc lịch học (PR #64) trong API NestJS + Prisma/PostgreSQL.',
         ],
       },
       techStack: [
@@ -375,6 +380,10 @@ export const PROJECTS_CONTENT = {
       year: '2026',
       accent: '#1D4ED8',
       repoFullName: 'trieu-teach/SWPBl3',
+      summary: {
+        en: 'Upload study documents, preview them in the browser and ask AI for answers that cite their sources.',
+        vi: 'Tải tài liệu học tập lên, xem ngay trên web và hỏi AI với câu trả lời có trích dẫn nguồn.',
+      },
       stats: {
         en: '10 PRs · Multi-role AI Workspace',
         vi: '10 PRs · Hệ thống AI đa vai trò',
@@ -397,23 +406,23 @@ export const PROJECTS_CONTENT = {
       },
       highlights: {
         en: [
-          'Structured a lazy-loaded React 19 + MUI 9 SPA with AuthProvider route guards (RequireAuth / GuestGuard), toast notifications, and persistent light/dark theming.',
-          'Delivered end-to-end study flows including Document & Community Libraries, AI Workspace & Markdown Chat, in-browser DOCX/Excel preview (docx-preview, read-excel-file), and payment callbacks.',
-          'Built dedicated Moderator and Admin consoles featuring Recharts analytics dashboards, keyword moderation, appeal reviews, violation reports, and audit/download logs.',
+          'Wrote most of the AI chat: streamed (SSE) replies with retry and abort, conversation history, source selection from the library, and citations that open the source document.',
+          'Built the Document AI Workspace, which pairs a document with a chat assistant, plus answer ratings, document ratings and the top-rated list.',
+          'Added moderation flows to the team app: report review, document appeals and the moderator appeal queue, behind role-based routes.',
         ],
         vi: [
-          'Xây dựng SPA React 19 + MUI 9 tách chunk theo tuyến với React.lazy, lớp bảo vệ tuyến AuthProvider (RequireAuth / GuestGuard) và chuyển đổi sáng/tối.',
-          'Triển khai các luồng học tập gồm Thư viện cá nhân & cộng đồng, Không gian AI & Chat Markdown, xem trước DOCX/Excel trực tiếp trên web (docx-preview, read-excel-file) và thanh toán gói.',
-          'Phát triển khu vực Moderator & Admin với biểu đồ Recharts, quản lý từ khóa kiểm duyệt, xử lý khiếu nại, báo cáo vi phạm và nhật ký tải/kiểm toán.',
+          'Viết phần lớn tính năng chat AI: trả lời theo luồng (SSE) có thử lại và dừng, lịch sử hội thoại, chọn nguồn từ thư viện và trích dẫn mở được tài liệu gốc.',
+          'Xây dựng Không gian AI cho tài liệu, đặt tài liệu cạnh trợ lý chat, cùng phần đánh giá câu trả lời, đánh giá tài liệu và danh sách được đánh giá cao.',
+          'Bổ sung luồng kiểm duyệt cho ứng dụng của nhóm: xử lý báo cáo, khiếu nại tài liệu và hàng chờ khiếu nại của Moderator, theo phân quyền tuyến.',
         ],
       },
       techStack: [
         'React 19',
         'Material-UI 9',
-        'Vite 7',
-        'React Router 7',
         'Firebase',
         'Recharts',
+        'Vite 5',
+        'React Router 7',
         'Axios',
       ],
       githubUrl: 'https://github.com/trieu-teach/SWPBl3',
@@ -426,6 +435,10 @@ export const PROJECTS_CONTENT = {
       year: '2026',
       accent: '#0284C7',
       repoFullName: 'NguynDucAnh/AS4_FE',
+      summary: {
+        en: 'Learners take quizzes online, while admins manage questions and quizzes in their own area.',
+        vi: 'Người học làm bài trắc nghiệm trực tuyến, quản trị viên soạn câu hỏi và đề thi ở khu vực riêng.',
+      },
       stats: {
         en: 'Solo Full-Stack · Paired FE + BE Repos',
         vi: 'Full-Stack Cá nhân · Cặp Repo FE + BE',
@@ -448,14 +461,14 @@ export const PROJECTS_CONTENT = {
       },
       highlights: {
         en: [
-          'Architected a centralized Axios service layer in AS4_FE with automatic Bearer token injection, Redux Toolkit state slices, and role-separated user/admin routes.',
-          'Built the companion Express 5 + MongoDB/Mongoose REST API (AS3_BE_Auth) with bcryptjs password hashing, JWT authentication, and admin middleware guards.',
-          'Authored full endpoint documentation (API_DOCUMENTATION.md, FRONTEND_API_REFERENCE.md) and cloud deployment manifests for Render and Vercel.',
+          'Built the React 19 client (AS4_FE): sign-in state in a Redux Toolkit slice, quiz taking with instant scoring, and admin screens for users, questions and quizzes.',
+          'Built the companion Express 5 + MongoDB/Mongoose REST API (AS3_BE_Auth) with bcryptjs password hashing, JWT sign-in, admin-only user management and author-only question edits.',
+          'Documented the API (API_DOCUMENTATION.md, FRONTEND_API_REFERENCE.md) and prepared its deployment on Render.',
         ],
         vi: [
-          'Thiết kế tầng dịch vụ Axios tập trung trong AS4_FE tự động đính kèm Bearer token, quản lý state bằng Redux Toolkit và phân tuyến rõ cho người dùng & quản trị.',
-          'Xây dựng REST API Express 5 + MongoDB/Mongoose đồng hành (AS3_BE_Auth) với mã hóa mật khẩu bcryptjs, xác thực JWT và middleware kiểm soát quyền admin.',
-          'Biên soạn đầy đủ tài liệu API (API_DOCUMENTATION.md, FRONTEND_API_REFERENCE.md) cùng cấu hình triển khai cloud trên Render và Vercel.',
+          'Xây dựng giao diện React 19 (AS4_FE): trạng thái đăng nhập trong Redux Toolkit, làm bài có chấm điểm ngay và các trang quản trị người dùng, câu hỏi, đề thi.',
+          'Xây dựng REST API Express 5 + MongoDB/Mongoose đồng hành (AS3_BE_Auth) với mã hóa mật khẩu bcryptjs, đăng nhập JWT, quản lý người dùng chỉ dành cho admin và chỉ tác giả được sửa câu hỏi.',
+          'Biên soạn tài liệu API (API_DOCUMENTATION.md, FRONTEND_API_REFERENCE.md) và chuẩn bị cấu hình triển khai API trên Render.',
         ],
       },
       techStack: [
@@ -477,6 +490,10 @@ export const PROJECTS_CONTENT = {
       year: '2026',
       accent: '#60A5FA',
       repoFullName: 'NguynDucAnh/portfolio-website',
+      summary: {
+        en: 'The site you are viewing: English and Vietnamese, light and dark themes, and a 3D model you can rotate.',
+        vi: 'Chính trang bạn đang xem: song ngữ Anh/Việt, nền sáng/tối và mô hình 3D xoay được.',
+      },
       stats: {
         en: 'Live on Vercel · Bilingual EN/VI + 3D',
         vi: 'Đang chạy trên Vercel · Song ngữ + 3D',
@@ -486,8 +503,8 @@ export const PROJECTS_CONTENT = {
         vi: 'Portfolio 3D Tương Tác Cá Nhân',
       },
       tagline: {
-        en: 'Bilingual EN/VI React 19 + Material-UI 9.6 + Three.js portfolio engineered with adaptive WebGL rendering, Dark/Light tokens, and strict accessibility.',
-        vi: 'Trang portfolio song ngữ Anh/Việt xây dựng với React 19 + Material-UI 9.6 + Three.js, tối ưu hiệu năng WebGL thích ứng, Dark/Light mode và chuẩn tiếp cận.',
+        en: 'Bilingual EN/VI React 19 + Material-UI 9.6 + Three.js portfolio engineered with adaptive WebGL rendering, Dark/Light tokens, and accessibility support.',
+        vi: 'Trang portfolio song ngữ Anh/Việt xây dựng với React 19 + Material-UI 9.6 + Three.js, tối ưu hiệu năng WebGL thích ứng, Dark/Light mode và hỗ trợ khả năng tiếp cận.',
       },
       role: {
         en: 'Frontend Developer & UI Designer',
@@ -501,12 +518,12 @@ export const PROJECTS_CONTENT = {
         en: [
           'Code-split Three.js & React Three Fiber into a lazy-loaded chunk with IntersectionObserver off-screen pausing, PerformanceMonitor adaptive DPR, and mobile lite fallback.',
           'Engineered unified MUI 9.6 Dark/Light design tokens, WCAG AA contrast ratios, reduced-motion support, and instant EN/VI language switching.',
-          'Structured all portfolio content in a single verified bilingual data layer deployed continuously to Vercel with zero ESLint errors.',
+          'Structured all portfolio content in a single verified bilingual data layer deployed on Vercel with zero ESLint errors.',
         ],
         vi: [
           'Tách chunk Three.js & React Three Fiber bằng React.lazy, tự động tạm dừng render khi cuộn khỏi khung nhìn, thích ứng DPR theo FPS và chế độ gọn nhẹ cho di động.',
           'Xây dựng hệ thống design token MUI 9.6 Dark/Light đồng bộ, đảm bảo độ tương phản WCAG AA, hỗ trợ prefers-reduced-motion và chuyển đổi Anh/Việt tức thì.',
-          'Tổ chức toàn bộ nội dung trong lớp dữ liệu song ngữ tách biệt, triển khai liên tục trên Vercel và kiểm soát sạch lỗi ESLint.',
+          'Tổ chức toàn bộ nội dung trong lớp dữ liệu song ngữ tách biệt, triển khai trên Vercel và kiểm soát sạch lỗi ESLint.',
         ],
       },
       techStack: [
@@ -524,7 +541,7 @@ export const PROJECTS_CONTENT = {
 };
 
 export const EXPERIENCE_CONTENT = {
-  sectionIndex: '04',
+  sectionIndex: '03',
   title: {
     en: 'Experience & Education',
     vi: 'Hành trình & Học vấn',
@@ -547,8 +564,8 @@ export const EXPERIENCE_CONTENT = {
         vi: 'Đồ án Tốt nghiệp Đại học FPT · Nhóm FA26SE066',
       },
       description: {
-        en: 'Architected and delivered the entire Harmonia-Web client (349 commits, 220 PRs) in strict TypeScript & React 19, integrating Verovio sheet-music rendering, WaveSurfer.js audio playback, SignalR real-time updates, and Playwright/Vitest test coverage aligned with a .NET backend team.',
-        vi: 'Thiết kế và xây dựng toàn bộ ứng dụng Harmonia-Web (349 commits, 220 PRs) bằng TypeScript strict & React 19, tích hợp bản nhạc Verovio, sóng âm WaveSurfer.js, thông báo SignalR và kiểm thử Vitest/Playwright phối hợp cùng nhóm backend .NET.',
+        en: 'Architected and delivered the entire Harmonia-Web client (350+ commits, 220+ PRs) in strict TypeScript & React 19, integrating Verovio sheet-music rendering, WaveSurfer.js audio playback, SignalR real-time updates, and Playwright/Vitest test coverage aligned with a .NET backend team.',
+        vi: 'Thiết kế và xây dựng toàn bộ ứng dụng Harmonia-Web (350+ commits, 220+ PRs) bằng TypeScript strict & React 19, tích hợp bản nhạc Verovio, sóng âm WaveSurfer.js, thông báo SignalR và kiểm thử Vitest/Playwright phối hợp cùng nhóm backend .NET.',
       },
       tags: ['React 19', 'TypeScript', 'Ant Design 6', 'TanStack Query', 'SignalR', 'Playwright'],
     },
@@ -624,8 +641,8 @@ export const CONTACT_CONTENT = {
     submit: { en: 'Send Message', vi: 'Gửi tin nhắn' },
     sending: { en: 'Sending...', vi: 'Đang gửi...' },
     helperMailto: {
-      en: 'Opens your email client pre-filled with this message (or configure Formspree in portfolioData.js).',
-      vi: 'Mở ứng dụng email điền sẵn nội dung (hoặc cấu hình Formspree trong portfolioData.js).',
+      en: 'Opens your email app with this message filled in, ready for you to send.',
+      vi: 'Mở ứng dụng email với nội dung đã điền sẵn, bạn chỉ cần bấm gửi.',
     },
     successToast: {
       en: 'Message ready! Thank you for reaching out.',

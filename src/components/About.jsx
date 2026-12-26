@@ -41,7 +41,7 @@ export default function About() {
       id="about"
       component="section"
       sx={{
-        py: { xs: 9, md: 13 },
+        py: { xs: 7, md: 13 },
         borderTop: `1px solid ${theme.palette.divider}`,
       }}
     >
@@ -108,13 +108,13 @@ export default function About() {
                     alignItems: 'flex-start',
                   }}
                 >
-                  <Typography variant="subtitle1" color="text.primary">
+                  <Typography variant="subtitle1" color="textPrimary">
                     {t(PROFILE.fullName)}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" color="textSecondary">
                     {t(PROFILE.role)}
                   </Typography>
-                  <Typography variant="caption" color="text.secondary" sx={{ pt: 0.5 }}>
+                  <Typography variant="caption" color="textSecondary" sx={{ pt: 0.5 }}>
                     FPT University · {t(PROFILE.location)}
                   </Typography>
                 </Stack>
@@ -147,7 +147,7 @@ export default function About() {
                   </Typography>
 
                   {paragraphs[1] && (
-                    <Typography variant="body1" color="text.secondary" sx={{ maxWidth: '62ch' }}>
+                    <Typography variant="body1" color="textSecondary" sx={{ maxWidth: '62ch' }}>
                       {paragraphs[1]}
                     </Typography>
                   )}
@@ -211,14 +211,14 @@ export default function About() {
                               >
                                 <IconComponent size={16} />
                               </Box>
-                              <Typography variant="subtitle1" color="text.primary">
+                              <Typography variant="subtitle1" color="textPrimary">
                                 {t(pillar.title)}
                               </Typography>
                             </Stack>
                           </Grid>
 
                           <Grid size={{ xs: 12, sm: 7 }}>
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography variant="body2" color="textSecondary">
                               {t(pillar.description)}
                             </Typography>
                           </Grid>

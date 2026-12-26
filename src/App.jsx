@@ -16,23 +16,23 @@ import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { HERO_CONTENT, SITE_CONFIG, UI_LABELS } from './data/portfolioData';
+import { SITE_CONFIG, UI_LABELS } from './data/portfolioData';
+
+const HAS_CV = SITE_CONFIG.hasCvFile && Boolean(SITE_CONFIG.cvUrl);
+
+function openCv() {
+  window.open(SITE_CONFIG.cvUrl, '_blank', 'noopener,noreferrer');
+}
 
 function PortfolioShell() {
+  // Undefined hides every CV button until a real file is configured
+  const handleDownloadCv = HAS_CV ? openCv : undefined;
   const { t } = useAppSettings();
   const [toast, setToast] = useState({ open: false, message: '', severity: 'info' });
 
   const handleNotify = useCallback((message, severity = 'info') => {
     setToast({ open: true, message, severity });
   }, []);
-
-  const handleDownloadCv = useCallback(() => {
-    if (SITE_CONFIG.hasCvFile && SITE_CONFIG.cvUrl) {
-      window.open(SITE_CONFIG.cvUrl, '_blank', 'noopener,noreferrer');
-      return;
-    }
-    handleNotify(t(HERO_CONTENT.cvComingSoonToast), 'info');
-  }, [handleNotify, t]);
 
   return (
     <>
@@ -58,10 +58,10 @@ function PortfolioShell() {
 
         <Box component="main" id="main-content" sx={{ flexGrow: 1 }}>
           <Hero onDownloadCv={handleDownloadCv} />
-          <About />
-          <Skills />
           <Projects />
+          <Skills />
           <Experience />
+          <About />
           <Contact onNotify={handleNotify} />
         </Box>
 

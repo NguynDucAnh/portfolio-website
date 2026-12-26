@@ -13,8 +13,8 @@ const SHOWCASE_PROJECTS = [
     accentDark: '#3B82F6',
     accentLight: '#1D4ED8',
     highlight: '#60A5FA',
-    statPrimary: '349 commits',
-    statSecondary: '220 PRs · 3.48 MB TS',
+    statPrimary: '350+ commits',
+    statSecondary: '220+ PRs · 3.6 MB TS',
     stack: ['React 19', 'TypeScript', 'Vite 8', 'Ant Design 6', 'Verovio', 'WaveSurfer.js', 'SignalR'],
   },
   {
@@ -43,7 +43,7 @@ const SHOWCASE_PROJECTS = [
     highlight: '#93C5FD',
     statPrimary: '10 PRs',
     statSecondary: 'React 19 · MUI 9',
-    stack: ['React 19', 'Material-UI 9', 'Vite 7', 'Firebase', 'Recharts', 'docx-preview'],
+    stack: ['React 19', 'Material-UI 9', 'Vite 5', 'Firebase', 'Recharts', 'docx-preview'],
   },
   {
     id: 'simplequiz-fullstack',
